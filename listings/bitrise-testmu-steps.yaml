@@ -1,0 +1,45 @@
+id: bitrise-testmu-steps
+name: TestMu AI Steps for Bitrise
+summary: Bitrise Steps that upload iOS and Android builds to the Real Device Cloud and run Espresso and XCUITest suites on real devices.
+vendor:
+  name: Bitrise
+  url: https://bitrise.io
+  logo: logos/vendor-bitrise.svg
+  github: bitrise-io
+products:
+  - real-device-cloud
+integration:
+  platform: Bitrise
+  summary: Adds Steps to a Bitrise Workflow that upload the APK or IPA built in CI to the Real Device Cloud and start Espresso or XCUITest runs on the devices you choose, so every build is ready for app testing.
+  docs_url: https://www.testmuai.com/support/docs/bitrise-integration/
+  capabilities:
+    - Upload each APK or IPA built in CI to the Real Device Cloud
+    - Pass the uploaded app URL to later Steps, such as Appium tests
+    - Start Espresso test runs on real Android devices
+    - Start XCUITest test runs on real iOS devices
+    - Turn on video, device logs, network logs and a tunnel per run
+type: plugin
+stages:
+  - build
+  - test-environment
+  - test-execution
+protocols:
+  - rest
+install:
+  url: https://bitrise.io/integrations/steps/lambdatest-upload
+  auth: basic
+  env:
+    - name: LAMBDATEST_USERNAME
+      description: Your TestMu AI username, stored as a Bitrise Secret and passed to the Step's username input.
+      required: true
+      secret: true
+    - name: LAMBDATEST_ACCESS_KEY
+      description: Your TestMu AI access key, stored as a Bitrise Secret and passed to the Step's access key input.
+      required: true
+      secret: true
+docs_url: https://bitrise.io/integrations/steps/lambdatest-upload
+privacy_url: https://bitrise.io/legal/privacy-policy
+support:
+  url: https://support.bitrise.io
+logo: logos/bitrise-testmu-steps.svg
+badge: community
