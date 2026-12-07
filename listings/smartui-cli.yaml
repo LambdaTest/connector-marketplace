@@ -19,7 +19,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx @lambdatest/smartui-cli@4 exec -- npm test
+  command: npx @lambdatest/smartui-cli@latest exec -- npm test
   auth: api-key
   env:
     - name: PROJECT_TOKEN
