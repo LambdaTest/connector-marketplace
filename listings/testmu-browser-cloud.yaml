@@ -1,0 +1,43 @@
+id: testmu-browser-cloud
+name: TestMu AI Browser Cloud Skills
+summary: Claude and Codex write TypeScript that runs browser tasks for your AI agent in TestMu AI cloud browsers.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - browser-cloud
+integration:
+  platform: Claude Code and Codex
+  summary: Writes agent browser tasks with the @testmuai/browser-cloud SDK and Puppeteer, Playwright or Selenium, including data extraction, screenshots, PDFs, form fills, saved logins, tunnels to local apps and parallel sessions.
+  docs_url: https://github.com/LambdaTest/browser-cloud-skills
+  capabilities:
+    - Generate browser automation for LangChain, CrewAI, OpenAI functions or a plain script
+    - Run sessions in cloud browsers with Puppeteer, Playwright or Selenium
+    - Reuse logins across runs with saved profiles
+    - Reach localhost and internal apps through a tunnel
+    - Run parallel sessions and clean them up reliably
+type: agent-skill
+stages:
+  - development
+  - test-execution
+protocols:
+  - rest
+install:
+  command: claude plugin install testmu-browser-cloud --marketplace LambdaTest/browser-cloud-skills
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username.
+      required: true
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page.
+      required: true
+      secret: true
+docs_url: https://github.com/LambdaTest/browser-cloud-skills
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/browser-cloud-skills/issues
+logo: logos/testmu-browser-cloud.png
+badge: official

@@ -30,3 +30,7 @@ Open an issue that links your merged listing and says it is ready for verificati
 | `testmu-tunnel` | _pending_ | _pending_ | First-party |
 | `testmu-jenkins` | _pending_ | _pending_ | First-party |
 | `rook-cli` | _pending_ | _pending_ | First-party |
+| `kane-qe-plugin` | _pending_ | _pending_ | First-party |
+| `kane-cli-agent-tests` | _pending_ | _pending_ | First-party |
+| `rook-plugin` | _pending_ | _pending_ | First-party |
+| `testmu-browser-cloud` | _pending_ | _pending_ | First-party |

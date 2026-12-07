@@ -1,0 +1,36 @@
+id: kane-qe-plugin
+name: Kane QE for Claude Code
+summary: See your Kane CLI runs, failures and requirement coverage inside Claude Code, and test what Claude just changed.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - kaneai
+  - test-manager
+integration:
+  platform: Claude Code
+  summary: Shows Kane CLI runs in a pane beside the chat with steps, failures and evidence, reports coverage of a PRD's acceptance criteria, and prompts a browser test of the change Claude just made. A skills-only edition (kane-qe-skills) also works in Codex.
+  docs_url: https://github.com/LambdaTest/kane-claude-plugin
+  capabilities:
+    - Follow Kane CLI runs, steps and failures in a pane beside the chat
+    - Ask whether the last Kane test passed and why it failed
+    - Check which acceptance criteria in a PRD are covered
+    - Run a browser test of the change Claude just made
+type: plugin
+stages:
+  - development
+  - test-execution
+  - defect-triage
+  - test-reporting
+protocols:
+  - rest
+install:
+  command: claude plugin install kane-qe --marketplace LambdaTest/kane-claude-plugin
+docs_url: https://github.com/LambdaTest/kane-claude-plugin
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/kane-claude-plugin/issues
+logo: logos/kane-qe-plugin.png
+badge: official

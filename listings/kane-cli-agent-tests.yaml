@@ -1,0 +1,37 @@
+id: kane-cli-agent-tests
+name: Kane CLI Agent Tests
+summary: Testing skills for Claude Code and Codex that plan, write, run and triage end-to-end tests for your app.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - kaneai
+integration:
+  platform: Claude Code and Codex
+  summary: Your coding agent reads the repo, proposes acceptance criteria, writes the tests you approve in your framework, runs them with your runner and triages failures without weakening the checks. Kane CLI real-browser runs are optional and off until you allow them.
+  docs_url: https://github.com/LambdaTest/kane-cli-plugin
+  capabilities:
+    - Propose test intents and acceptance criteria from your repo
+    - Write E2E tests in Playwright, Cypress or plain-English Kane tests
+    - Run tests with your own runner, or on real browsers with Kane CLI
+    - Triage flaky and failing tests and repair the path, not the check
+    - Write the Tested section of a pull request from real results
+type: agent-skill
+stages:
+  - requirements
+  - test-design
+  - test-execution
+  - defect-triage
+  - code-review
+protocols:
+  - rest
+install:
+  command: claude plugin install kane-cli-testmu --marketplace LambdaTest/kane-cli-plugin
+docs_url: https://github.com/LambdaTest/kane-cli-plugin
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/kane-cli-plugin/issues
+logo: logos/kane-cli-agent-tests.png
+badge: official

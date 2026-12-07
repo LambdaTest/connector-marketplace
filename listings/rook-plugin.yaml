@@ -1,0 +1,36 @@
+id: rook-plugin
+name: Rook for Claude Code
+summary: Claude tests the AI agent it is building with Rook and gets failures back as fix context, with live verdicts beside the chat.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - agent-assurance
+integration:
+  platform: Claude Code
+  summary: Runs the Rook CLI against the agent Claude is building, shows each scenario's verdict in a live pane, groups failures into root causes with Rook's remedies and prompts a re-test after agent edits. A skills-only edition (rook-skills) also works in Codex.
+  docs_url: https://github.com/LambdaTest/rook-plugin
+  capabilities:
+    - Explore an agent and generate test scenarios with Rook
+    - Run scenarios and read Pass, Fail and Unable to Verify verdicts with evidence
+    - Group failures into root-cause clusters with remedies
+    - Prompt a re-test after Claude edits the agent
+    - Guard against running scenarios on a production target
+type: plugin
+stages:
+  - development
+  - test-design
+  - test-execution
+  - defect-triage
+protocols:
+  - rest
+install:
+  command: claude plugin install rook --marketplace LambdaTest/rook-plugin
+docs_url: https://github.com/LambdaTest/rook-plugin
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/rook/issues
+logo: logos/rook-plugin.png
+badge: official
