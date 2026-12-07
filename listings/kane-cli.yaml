@@ -29,7 +29,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx @testmuai/kane-cli@0.10.0
+  command: npx @testmuai/kane-cli@latest
 docs_url: https://github.com/LambdaTest/kane-cli
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:
