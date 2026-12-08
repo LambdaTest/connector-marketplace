@@ -1,9 +1,8 @@
-/* Shared by every page: the marketplace (site/index.html), connector pages and guides.
+/* Shared by every page: Connectors & Plugins (site/index.html, also each connector's page) and the guides.
    The theme is defined once, here. */
 /* Theme: testmuai.com. Light only, like the main site.
    Colours sampled from testmuai.com: warm off-white page, near-black ink and buttons,
-   warm grey lines, orange accent. Fonts: Manrope (body) and Geist Mono as on the site;
-   Geist stands in for the site's licensed display face (PP Valve) on headings. */
+   warm grey lines, orange accent. Fonts: Manrope and Space Mono, as on the site. */
 :root {
   --bg: #F5F4F0; --surface: #FFFFFF; --sunken: #EFEEE9; --fg: #121212; --muted: #4D4D4D;
   --line: #E7E6DF; --line-strong: #D3D2CD;
@@ -16,9 +15,9 @@
   --code-bg: #FFFFFF; --code-fg: #121212; --code-line: #E7E6DF;   /* light code boxes on the warm page */
   --shadow: 0 1px 2px rgba(18,18,18,.05), 0 8px 24px rgba(18,18,18,.06);
   --radius: 10px; --radius-sm: 6px;
-  --f-display: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --f-display: "Manrope", "Segoe UI", system-ui, sans-serif;
   --f-body: "Manrope", "Segoe UI", system-ui, sans-serif;
-  --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --f-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
   color-scheme: light;
 }
 * { box-sizing: border-box; }

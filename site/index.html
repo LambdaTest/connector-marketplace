@@ -3,514 +3,455 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Connectors that work with TestMu AI: MCP servers, CLIs, plugins and integrations, sorted by where they help in the development and testing lifecycle.">
-<title>TestMu AI Connector Marketplace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap">
+<!--HEAD-->
+<link rel="icon" href="logos/vendor-testmu-ai.png">
 <link rel="stylesheet" href="assets/base.css">
 <style>
-/* Layout: header + search, a two-lane lifecycle track (SDLC above, STLC below) that doubles as the stage filter, then a card grid.
-   Each card links to its own page (connectors/<id>/, built by scripts/build-pages.js); the drawer holds "Add your connector". */
-* { box-sizing: border-box; }
-body { margin: 0; }
-[hidden] { display: none !important; }
-img { max-width: 100%; }
-body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--f-body); }
-.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 64px; display: grid; gap: 22px; }
-.brand .status-line { display: inline-flex; align-items: center; gap: 8px; margin: 18px 0 0; font-size: 13px; color: var(--muted); }
-.status-line .dot { width: 8px; height: 8px; color: var(--muted); }
-.status-line.healthy .dot { color: var(--verified); }
-.status-line.degraded .dot { color: var(--warn); }
-.status-line.down .dot { color: var(--down); }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-/* Hero: spans the full page width; its content lines up with the column below. */
-.hero { background: var(--surface); border-bottom: 1px solid var(--line); }
-.hero-inner { max-width: 1180px; margin: 0 auto; padding: 56px 20px 48px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: 40px; align-items: center; }
-.brand { min-width: 0; }
-.stats { display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 26px 0 0; padding: 0; }
-.stats div { display: grid; gap: 2px; }
-.stats dt { order: 2; font-size: 13px; color: var(--muted); }
-.stats dd { order: 1; margin: 0; font: 600 30px/1 var(--f-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-/* Right side of the hero: the call to action for developers. */
-.build-card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; gap: 14px; }
-.build-card .eyebrow { font: 600 12px var(--f-mono); text-transform: uppercase; letter-spacing: .07em; color: var(--accent); margin: 0; }
-.build-card h2 { font: 600 24px/1.15 var(--f-display); letter-spacing: -.02em; margin: 0; }
-.build-card ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.build-card li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 14px; color: var(--muted); }
-.build-card li b { display: block; color: var(--fg); font-weight: 600; }
-.build-card .n { width: 26px; height: 26px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line-strong); font: 600 12px/24px var(--f-mono); text-align: center; color: var(--fg); }
-.build-card .note { font-size: 13px; color: var(--muted); margin: 0; }
-.build-card .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.brand h1 { font: 600 clamp(32px, 5.2vw, 56px)/1.04 var(--f-display); letter-spacing: -.035em; margin: 0; text-wrap: balance; }
-.brand p { margin: 14px 0 0; color: var(--muted); font-size: 17px; line-height: 1.55; max-width: 62ch; }
-.btn { font: 600 14px/1 var(--f-body); border-radius: var(--radius-sm); padding: 11px 16px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
-.btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
-.btn.primary:hover { background: #2B2B2B; }
-.btn:not(.primary):hover { border-color: var(--line-strong); }
-.btn:focus-visible, .chip:focus-visible, .dd-btn:focus-visible, .card:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* Toolbar: search and the filter dropdowns on one row. */
-.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
-.search { position: relative; flex: 1 1 320px; min-width: 0; }
-.search svg { position: absolute; left: 14px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
-.search input { width: 100%; font: 15px var(--f-body); padding: 13px 44px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
-.search input:hover { border-color: var(--line-strong); }
-.search input::placeholder { color: var(--muted); }
-.search kbd { position: absolute; right: 12px; top: 50%; translate: 0 -50%; font: 500 12px var(--f-mono); color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; pointer-events: none; }
-.search input:focus + kbd, .search input:not(:placeholder-shown) + kbd { display: none; }
-.results-bar { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin-bottom: -8px; min-height: 30px; }
-.active-filters { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: var(--radius-sm); padding: 4px 8px 4px 10px; font: 500 13px var(--f-body); cursor: pointer; }
-.chip:hover { border-color: var(--line-strong); }
-.chip .x { color: var(--muted); font-size: 15px; line-height: 1; }
-.results-bar strong { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
-
-.link-btn { background: none; border: 0; color: var(--accent); font: 600 13px var(--f-body); cursor: pointer; padding: 0; }
-
-/* Filter dropdowns */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.dd { position: relative; }
-.dd-btn { height: 100%; min-height: 48px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px 0 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--fg); font: 500 14px var(--f-body); cursor: pointer; white-space: nowrap; }
-.dd-btn:hover { border-color: var(--line-strong); }
-.dd-btn[aria-expanded="true"], .dd-btn.active { border-color: var(--fg); }
-.dd-value { font-weight: 600; max-width: 14ch; overflow: hidden; text-overflow: ellipsis; margin-left: -4px; }
-.dd-value:empty { display: none; }
-.dd-count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--fg); color: var(--on-primary); font: 600 11px/20px var(--f-body); text-align: center; }
-.dd-btn svg { width: 14px; height: 14px; color: var(--muted); flex: none; transition: rotate .15s; }
-.dd-btn[aria-expanded="true"] svg { rotate: 180deg; }
-.dd-panel { position: absolute; z-index: 5; top: calc(100% + 6px); left: 0; min-width: 270px; max-height: min(440px, 70vh); overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 6px; }
-.dd-panel.align-right { left: auto; right: 0; }
-.dd-panel fieldset { border: 0; margin: 0; padding: 2px 0 4px; min-width: 0; }
-.dd-panel fieldset + fieldset { border-top: 1px solid var(--line); padding-top: 6px; }
-.dd-panel legend { font: 500 12px var(--f-body); color: var(--muted); padding: 6px 10px 4px; white-space: nowrap; }
-.dd-panel legend b { font: 700 11px var(--f-mono); letter-spacing: .06em; margin-right: 6px; }
-.dd-panel legend.sdlc b { color: var(--sdlc); }
-.dd-panel legend.stlc b { color: var(--stlc); }
-.dd-opt { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: var(--radius-sm); cursor: pointer; font-size: 14px; }
-.dd-opt:hover { background: var(--sunken); }
-.dd-opt input { margin: 0; accent-color: var(--fg); width: 15px; height: 15px; flex: none; }
-.dd-opt .n { margin-left: auto; padding-left: 12px; font: 500 12px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
-.dd-opt.empty { color: var(--muted); }
-.dd-foot { display: flex; justify-content: flex-end; border-top: 1px solid var(--line); margin-top: 4px; padding: 8px 10px 4px; }
-
-/* Grid */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; grid-template-rows: auto 1fr auto auto auto; gap: 12px; cursor: pointer; text-align: left; color: inherit; font: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
-.card:hover { border-color: var(--line-strong); box-shadow: var(--shadow); transform: translateY(-1px); }
-.card-top { display: flex; gap: 12px; align-items: center; }
-.logo { width: 44px; height: 44px; border-radius: 10px; flex: none; }
-.card-title { min-width: 0; }
-.card-title h3 { font: 600 16px/1.25 var(--f-display); letter-spacing: -.01em; margin: 0; }
-.card-title .vendor { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 6px; min-width: 0; }
-.vendor-logo { width: 16px; height: 16px; border-radius: 4px; flex: none; object-fit: contain; background: #fff; }
-.works { font-size: 13px; color: var(--muted); }
-.works strong { color: var(--fg); font-weight: 600; }
-.works strong.plat { color: var(--sdlc); }
-/* At most 2 lines, then an ellipsis. The full text is in the title tooltip and the details panel. */
-.card p.summary { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; align-self: start; max-height: 3em; }
-.meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.tag { font: 500 11.5px/1 var(--f-mono); padding: 5px 7px; border-radius: 6px; background: var(--sunken); color: var(--muted); }
-.tag.sdlc { background: var(--sdlc-soft); color: var(--sdlc); }
-.tag.stlc { background: var(--stlc-soft); color: var(--stlc); }
-.badge { font: 600 11.5px/1 var(--f-body); padding: 5px 8px; border-radius: 999px; display: inline-flex; gap: 5px; align-items: center; margin-left: auto; }
-.badge.community { background: var(--sunken); color: var(--muted); }
-.badge.verified { background: var(--verified-soft); color: var(--verified); }
-.badge.official { background: var(--official-soft); color: var(--official); }
-.badge svg { width: 12px; height: 12px; }
-.status { font: 600 11.5px/1 var(--f-body); display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
-.status .dot { width: 7px; height: 7px; }
-.status.healthy { color: var(--verified); }
-.status.degraded { color: var(--warn); }
-.status.down { color: var(--down); }
-.rating { font: 600 12.5px/1 var(--f-body); display: inline-flex; gap: 6px; align-items: center; color: var(--fg); font-variant-numeric: tabular-nums; }
-.rating .stars { color: var(--star); letter-spacing: 1px; }
-.rating .muted { color: var(--muted); font-weight: 500; }
-.card-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-.empty-state { grid-column: 1 / -1; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px; text-align: center; color: var(--muted); }
-
-/* Add-your-connector drawer: two ordered steps, build then list */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.step { border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
-.step-n { font: 600 12px var(--f-mono); color: var(--accent); text-transform: uppercase; letter-spacing: .07em; }
-.step h3 { font: 600 17px var(--f-display); letter-spacing: -.01em; margin: 0; }
-.step p { margin: 0; color: var(--muted); font-size: 14px; }
-.step .btn { justify-self: start; margin-top: 4px; }
-.step code { font: 12.5px var(--f-mono); color: var(--fg); }
-
-/* Drawer */
-.scrim { position: fixed; inset: 0; background: rgba(5,12,16,.45); z-index: 10; }
-.drawer { position: fixed; z-index: 11; top: 0; right: 0; bottom: 0; width: min(560px, 100%); background: var(--surface); border-left: 1px solid var(--line); box-shadow: var(--shadow); overflow-y: auto; padding: calc(20px + env(safe-area-inset-top, 0px)) 22px calc(28px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 20px; align-content: start; }
-/* Grid items default to min-width: auto, so one long install command would widen the whole drawer. */
-.drawer > * { min-width: 0; }
-.drawer-head { display: flex; gap: 14px; align-items: center; }
-.drawer-head > div { min-width: 0; overflow-wrap: anywhere; }
-.drawer-head .logo { width: 56px; height: 56px; border-radius: 12px; }
-.drawer-head h2 { font: 600 22px/1.15 var(--f-display); letter-spacing: -.03em; margin: 0; }
-.drawer-head .vendor { color: var(--muted); font-size: 14px; }
-.close { margin-left: auto; align-self: start; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
-
-@media (max-width: 640px) {
-  .hero-inner { padding: 36px 20px 28px; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .stats { gap: 10px 24px; }
-  .stats dd { font-size: 24px; }
-  .search { flex-basis: 100%; }
-  .filters { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
-  .dd-btn { width: 100%; justify-content: space-between; }
-  .dd-value { max-width: 9ch; }
-  .search kbd { display: none; }
-  .drawer { top: auto; height: 88%; width: 100%; border-left: 0; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; }
+/* Connectors & Plugins, in the TestMu Retro Glitch design system: system fonts, lt-* colour tokens,
+   1px hairlines, 6px corners. A compact header (title, search, "Works in" and "Quick start"), a filter
+   sidebar (All, Best, where you use it, type, stage) beside a 3-column card grid with pagination, and a
+   details drawer from the right. Every connector also has its own URL (<id>/): the same page, built with
+   that connector's drawer open. Cards and the drawer are drawn by assets/render.js, at build time and
+   again in the browser. */
+:root {
+  --lt-text-primary: #24292f; --lt-text-secondary: #636c76; --lt-text-disabled: #8c959f; --lt-text-inverse: #ffffff;
+  --lt-text-info: #0969da; --lt-text-magenta: #bf3989;
+  --lt-bg-base: #ffffff; --lt-bg-base-muted: #f6f8fa; --lt-bg-secondary-muted: #afb8c133; --lt-bg-info: #0969da;
+  --lt-bg-magenta-muted: #ffeff7; --lt-bg-brand-secondary: #c24e00; --lt-bg-brand-hover: #c95100; --lt-bg-invisible-hover: #d0d7de33;
+  --lt-icon-primary: #6e7781; --lt-border-primary: #6e7781; --lt-border-secondary: #d0d7de; --lt-border-info: #0969da;
+  --lt-border-magenta-muted: #ff80c866; --lt-overlay-primary: #1f232880; --lt-button-secondary: #f6f8fa;
+  --lt-segmented-hover: #d0d7de33;
+  --page-bg: #F5F4F0; /* testmuai.com's page background; the header is white, as on testmuai.com once you scroll */
+  --shadow-resting-small: 0 1px 0 0 #1f23280f, 0 1px 3px 0 #1f232814;
+  --shadow-floating-large: 0 0 0 1px #d0d7de80, 0 40px 80px 0 #424a533d;
+  --shadow-button-rest: 0 1px 0 0 #1f23280a; --shadow-button-hover: 0 1px 3px 0 #1f232814, 0 1px 0 0 #1f23280f;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
-@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+body { margin: 0; background: var(--page-bg); color: var(--lt-text-primary); font: 14px/20px var(--font-sans); }
+button, input { font-family: inherit; }
+a { color: var(--lt-text-info); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--lt-border-info); outline-offset: -2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.h1 { font: 600 32px/48px var(--font-display); letter-spacing: .4px; margin: 0; }
+.h3 { font: 600 20px/30px var(--font-display); letter-spacing: .3px; margin: 0; }
+.h4 { font-size: 16px; line-height: 24px; font-weight: 600; margin: 0; }
+.muted, .k { color: var(--lt-text-secondary); }
+.pad { padding-inline: 32px; }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; box-sizing: border-box; border-radius: 6px; border: 1px solid var(--lt-border-secondary); background: var(--lt-button-secondary); color: var(--lt-text-primary); font: 600 14px/20px var(--font-sans); letter-spacing: -.15px; box-shadow: var(--shadow-button-rest); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { box-shadow: var(--shadow-button-hover); text-decoration: none; }
+.btn svg { width: 16px; height: 16px; color: var(--lt-icon-primary); flex: none; }
+.btn.brand { background: var(--lt-bg-brand-secondary); border-color: var(--lt-bg-brand-secondary); color: var(--lt-text-inverse); }
+.btn.brand:hover { background: var(--lt-bg-brand-hover); }
+.btn.sm { height: 28px; padding: 0 8px; font-size: 12px; line-height: 18px; gap: 4px; }
+.pill { flex: none; padding: 0 8px; border: 1px solid var(--lt-border-secondary); border-radius: 9999px; font-size: 12px; line-height: 18px; font-weight: 600; white-space: nowrap; }
+.best { flex: none; margin-left: 4px; padding: 0 8px; border: 1px solid var(--lt-border-magenta-muted); border-radius: 9999px; background: var(--lt-bg-magenta-muted); color: var(--lt-text-magenta); font-size: 12px; line-height: 18px; font-weight: 600; }
+
+.site-head { position: sticky; top: 0; z-index: 20; background: #ffffff; border-bottom: 1px solid var(--lt-border-secondary); }
+.site-head .pad { min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.brand-logo { display: flex; align-items: center; }
+.brand-logo img { display: block; width: auto; height: 34px; }
+
+.intro { padding-block: 24px; border-bottom: 1px solid var(--lt-border-secondary); display: flex; flex-direction: column; gap: 16px; }
+.intro-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.intro .lede { margin: 4px 0 0; font-size: 16px; line-height: 24px; color: var(--lt-text-secondary); }
+.search { width: 100%; max-width: 560px; display: flex; align-items: center; gap: 8px; height: 40px; box-sizing: border-box; padding: 0 8px 0 12px; background: var(--lt-bg-base); border: 1px solid var(--lt-border-secondary); border-radius: 6px; color: var(--lt-icon-primary); }
+.search:focus-within { border-color: var(--lt-border-info); box-shadow: inset 0 0 0 1px var(--lt-border-info); }
+.search svg { width: 16px; height: 16px; flex: none; }
+.search input { flex: 1; min-width: 0; height: 36px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--lt-text-primary); font-size: 14px; }
+.search kbd { flex: none; padding: 0 6px; border: 1px solid var(--lt-border-secondary); border-radius: 4px; background: var(--lt-bg-base-muted); color: var(--lt-text-secondary); font: 11px/1.67 var(--font-mono); }
+.search input:focus + kbd, .search input:not(:placeholder-shown) + kbd { display: none; }
+.rows { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; font-size: 12px; line-height: 18px; }
+.rows > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.rows .works-in { gap: 8px; }
+
+.catalog { padding-block: 24px 48px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px; }
+.filters { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.filters .group { display: flex; flex-direction: column; gap: 2px; }
+.filters h3 { margin: 0 0 4px; padding: 0 8px; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--lt-text-secondary); }
+.filters .sub { padding: 8px 8px 2px; font-size: 12px; line-height: 18px; color: var(--lt-text-secondary); }
+.f-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 32px; padding: 0 8px; box-sizing: border-box; border: 0; border-radius: 6px; background: transparent; color: var(--lt-text-primary); font-size: 14px; line-height: 20px; text-align: left; cursor: pointer; }
+.f-row span:first-child { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.f-row span + span { flex: none; font-size: 12px; line-height: 18px; color: var(--lt-text-secondary); }
+.f-row:hover { background: var(--lt-bg-invisible-hover); }
+.f-row[aria-pressed="true"] { background: var(--lt-bg-secondary-muted); font-weight: 600; }
+.f-row:disabled { color: var(--lt-text-disabled); cursor: default; background: transparent; }
+
+.results { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.res-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.res-head > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.ghost { height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--lt-text-info); font-size: 14px; font-weight: 600; cursor: pointer; }
+.ghost:hover { background: var(--lt-bg-invisible-hover); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(280px, calc((100% - 32px) / 3)), 1fr)); grid-auto-rows: 1fr; gap: 16px; }
+.card { position: relative; display: flex; flex-direction: column; gap: 12px; min-height: 208px; min-width: 0; padding: 16px; box-sizing: border-box; background: var(--lt-bg-base); border: 1px solid var(--lt-border-secondary); border-radius: 6px; }
+.card:hover { border-color: var(--lt-border-primary); box-shadow: var(--shadow-resting-small); }
+.c-top { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.logo { flex: none; width: 40px; height: 40px; border-radius: 6px; background: var(--lt-bg-base-muted); object-fit: contain; }
+.c-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.c-title h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-link { color: var(--lt-text-primary); }
+.card-link:hover { text-decoration: none; }
+/* The whole card opens the connector. */
+.card-link::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }
+.by { margin: 0; display: flex; align-items: center; gap: 6px; min-height: 20px; font-size: 12px; line-height: 18px; color: var(--lt-text-secondary); }
+.by b { color: var(--lt-text-primary); font-weight: 600; }
+.vendor-logo { flex: none; width: 14px; height: 14px; border-radius: 4px; object-fit: contain; }
+.summary { margin: 0; color: var(--lt-text-secondary); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.c-foot { margin-top: auto; display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12px; line-height: 18px; color: var(--lt-text-secondary); }
+.c-foot .pill { color: var(--lt-text-primary); }
+.c-foot .stages { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.c-foot .more { flex: none; padding: 0 6px; border-radius: 9999px; background: var(--lt-bg-secondary-muted); color: var(--lt-text-primary); font-weight: 600; }
+.empty { grid-column: 1 / -1; margin: 0; padding: 32px; border: 1px dashed var(--lt-border-secondary); border-radius: 6px; color: var(--lt-text-secondary); text-align: center; }
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--lt-border-secondary); color: var(--lt-text-secondary); }
+.pages { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.pages button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 32px; height: 32px; padding: 0 8px; box-sizing: border-box; border-radius: 6px; border: 1px solid transparent; background: transparent; color: var(--lt-text-primary); font-size: 14px; cursor: pointer; }
+.pages button:hover:not(:disabled):not([aria-current="page"]) { background: var(--lt-bg-invisible-hover); }
+.pages button[aria-current="page"] { background: var(--lt-bg-info); color: var(--lt-text-inverse); font-weight: 600; cursor: default; }
+.pages button:disabled { color: var(--lt-text-disabled); cursor: default; }
+.pages svg { width: 16px; height: 16px; }
+
+.build { padding-bottom: 48px; scroll-margin-top: 72px; }
+.build > div { background: var(--lt-bg-base); border: 1px solid var(--lt-border-secondary); border-radius: 6px; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; }
+.build p { margin: 4px 0 0; max-width: 680px; color: var(--lt-text-secondary); }
+.build .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.site-foot { border-top: 1px solid var(--lt-border-secondary); }
+.site-foot .pad { padding-block: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 12px; line-height: 18px; color: var(--lt-text-secondary); }
+.site-foot nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.site-foot a { color: var(--lt-text-secondary); }
+
+/* While the drawer is open the page behind it doesn't scroll; the gutter keeps the layout from shifting when the scrollbar goes. */
+html { scrollbar-gutter: stable; }
+html:has(> body.drawer-open), body.drawer-open { overflow: hidden; }
+.scrim { position: fixed; inset: 0; z-index: 40; background: var(--lt-overlay-primary); }
+.drawer { position: fixed; z-index: 41; top: 0; right: 0; bottom: 0; width: min(560px, 100%); box-sizing: border-box; background: var(--lt-bg-base); box-shadow: var(--shadow-floating-large); overflow-y: auto; overscroll-behavior: contain; }
+/* Zero-height sticky row: the close button stays in the corner while scrolling, without taking width from the content. */
+.d-close { position: sticky; top: 0; z-index: 1; height: 0; display: flex; justify-content: flex-end; }
+.icon-btn { width: 32px; height: 32px; margin: 12px 12px 0 0; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: var(--lt-bg-base); color: var(--lt-icon-primary); cursor: pointer; }
+.icon-btn:hover { background: var(--lt-bg-invisible-hover); }
+.icon-btn svg { width: 16px; height: 16px; }
+.d-body { padding: 24px 24px calc(32px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 24px; }
+.d-body > * { min-width: 0; }
+.d-body p { margin: 0; }
+.d-head { display: flex; gap: 16px; align-items: flex-start; padding-right: 32px; }
+.d-head > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.logo.lg { width: 56px; height: 56px; }
+.d-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; line-height: 18px; }
+.d-tags .pill { color: var(--lt-text-secondary); }
+.d-tags .best { margin-left: 0; }
+.d-by { display: inline-flex; align-items: center; gap: 6px; color: var(--lt-text-secondary); }
+.d-by .vendor-logo { width: 16px; height: 16px; }
+.d-stages { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; line-height: 18px; }
+.d-stages .k { margin-right: 2px; }
+.d-stages .pill { color: var(--lt-text-secondary); }
+.d-body section { display: flex; flex-direction: column; gap: 12px; }
+.seg { align-self: flex-start; display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; background: var(--lt-bg-base-muted); border: 1px solid var(--lt-border-secondary); border-radius: 6px; }
+.tab { height: 28px; padding: 0 12px; box-sizing: border-box; border-radius: 4px; border: 1px solid transparent; background: transparent; color: var(--lt-text-primary); font-size: 14px; cursor: pointer; }
+.tab:hover:not([aria-selected="true"]) { background: var(--lt-segmented-hover); }
+.tab[aria-selected="true"] { background: var(--lt-bg-base); border-color: var(--lt-border-primary); font-weight: 600; }
+.snip { display: flex; flex-direction: column; gap: 4px; }
+.caption { font-size: 12px; line-height: 18px; color: var(--lt-text-secondary); }
+.code { position: relative; padding: 0; border: 0; background: none; }
+.code pre { margin: 0; padding: 12px 96px 12px 16px; background: var(--lt-bg-base-muted); border: 1px solid var(--lt-border-secondary); border-radius: 6px; color: var(--lt-text-primary); font: 13px/1.43 var(--font-mono); white-space: pre-wrap; word-break: break-all; }
+.code .copy { position: absolute; top: 8px; right: 8px; }
+.notes, .caps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.notes { color: var(--lt-text-secondary); }
+.auth { font-size: 12px; line-height: 18px; color: var(--lt-text-secondary); }
+.auth strong { color: var(--lt-text-primary); font-weight: 600; }
+.env { display: flex; flex-direction: column; gap: 6px; }
+.env code { font: 12px var(--font-mono); background: var(--lt-bg-base-muted); padding: 2px 6px; border-radius: 4px; }
+.d-links { padding-top: 20px; border-top: 1px solid var(--lt-border-secondary); }
+.d-links div { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+@media (max-width: 720px) {
+  .pad { padding-inline: 16px; }
+  .search { max-width: none; }
+  .search kbd { display: none; }
+  .filters { flex-basis: 100%; }
+  .drawer { top: auto; height: 90%; border-radius: 12px 12px 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } .card, .btn { transition: box-shadow 80ms cubic-bezier(.65,0,.35,1), border-color 80ms cubic-bezier(.65,0,.35,1); } }
 </style>
 </head>
-<body>
+<body data-open="">
 
-<header class="hero">
-  <div class="hero-inner">
-    <div class="brand">
-      <h1>TestMu AI Connector Marketplace</h1>
-      <p>Connectors that work with TestMu AI: MCP servers, CLIs, plugins and integrations, sorted by where they help in the development and testing lifecycle.</p>
-      <dl class="stats" id="stats" hidden>
-        <div><dt>Connectors</dt><dd id="stat-connectors"></dd></div>
-        <div><dt>Products covered</dt><dd id="stat-products"></dd></div>
-        <div><dt>Lifecycle stages covered</dt><dd id="stat-stages"></dd></div>
-      </dl>
-      <p class="status-line" id="status-line" role="status"><span class="dot"></span><span>Loading catalog…</span></p>
-    </div>
-    <aside class="build-card" aria-labelledby="build-title">
-      <p class="eyebrow">For developers</p>
-      <h2 id="build-title">Build for TestMu AI</h2>
-      <ol>
-        <li><span class="n">1</span><span><b>Build it</b>Wrap Kane CLI or Rook, test AI agents, or give agents a cloud browser.</span></li>
-        <li><span class="n">2</span><span><b>List it</b>Open a pull request with a short YAML file. Checks run in a minute.</span></li>
-      </ol>
-      <p class="note">Our team reviews every listing within 7 working days.</p>
-      <div class="actions">
-        <button class="btn primary" type="button" data-add>Add your connector</button>
-        <a class="btn" href="guides/building-a-connector.html">Developer guide</a>
-      </div>
-    </aside>
+<header class="site-head">
+  <div class="pad">
+    <a class="brand-logo" href="https://www.testmuai.com/"><img src="assets/testmu-ai-logo.svg" alt="TestMu AI, formerly LambdaTest" width="133" height="42"></a>
+    <a class="btn brand" href="https://www.testmuai.com/register/">Get started free</a>
   </div>
 </header>
 
-<div class="wrap">
-
-  <div class="toolbar" role="search">
-    <div class="search">
-      <label for="q" class="sr-only">Search connectors</label>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Search by name, vendor or what it does" autocomplete="off">
-      <kbd id="search-key" aria-hidden="true">⌘K</kbd>
+<section class="intro pad">
+  <div class="intro-top">
+    <div>
+      <h1 class="h1">Connectors &amp; Plugins</h1>
+      <p class="lede">MCP servers, plugins, CLIs, agent skills and integrations that let your agents test with TestMu AI.</p>
     </div>
-    <div class="filters" id="filters"></div>
+    <a class="btn" href="#build">Add your connector<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
   </div>
+  <label class="search" role="search">
+    <span class="sr-only">Search connectors</span>
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><circle cx="7.06" cy="7.06" r="5"/><path d="M11.06 11.06l2.87 2.87"/></svg>
+    <input id="q" type="search" placeholder="Search connectors, tools or commands" autocomplete="off">
+    <kbd id="search-key" aria-hidden="true">⌘K</kbd>
+  </label>
+  <div class="rows">
+    <div class="works-in"><span class="k">Works in</span>
+      <button class="btn sm" type="button" data-open-id="testmu-mcp" data-tab="Claude Code">Claude Code</button>
+      <button class="btn sm" type="button" data-open-id="testmu-mcp" data-tab="Cursor">Cursor</button>
+      <button class="btn sm" type="button" data-open-id="testmu-mcp" data-tab="VS Code">VS Code / Copilot</button>
+      <button class="btn sm" type="button" data-open-id="testmu-mcp" data-tab="JSON config">Any MCP client</button>
+    </div>
+    <div><span class="k">Quick start</span>
+      <a href="https://www.testmuai.com/support/docs/testmu-mcp-server/">MCP server</a>
+      <a href="https://www.testmuai.com/docs/kane-cli-introduction/">Kane CLI</a>
+      <a href="https://www.testmuai.com/support/docs/getting-started-with-hyperexecute/">HyperExecute</a>
+      <a href="https://www.testmuai.com/support/docs/launch-first-session/">Browser Cloud</a>
+      <a href="https://www.testmuai.com/support/docs/getting-started-with-agent-testing-platform/">Agent testing</a>
+    </div>
+  </div>
+</section>
 
-  <div class="results-bar"><span id="count" aria-live="polite"></span><span class="active-filters" id="active-filters"></span><button class="link-btn" type="button" data-reset hidden>Clear all filters</button></div>
-  <main class="grid" id="grid"></main>
+<section class="catalog pad" aria-labelledby="cat-title">
+  <nav class="filters" id="filters" aria-label="Filter connectors"></nav>
+  <div class="results">
+    <div class="res-head">
+      <div><h2 id="cat-title" class="h3">All connectors</h2><span id="count" class="muted"></span></div>
+      <button class="ghost" type="button" id="clear" hidden>Clear filters</button>
+    </div>
+    <div class="grid" id="grid"><!--GRID--></div>
+    <nav class="pager" id="pager" aria-label="Pagination" hidden>
+      <span id="range" aria-live="polite"></span>
+      <div class="pages" id="pages"></div>
+    </nav>
+  </div>
+</section>
 
-</div>
+<section class="build pad" id="build" aria-labelledby="build-title">
+  <div>
+    <div>
+      <h2 id="build-title" class="h3">Built something that works with TestMu AI?</h2>
+      <p>List your MCP server, plugin, skill or integration. Open a pull request with a short YAML file, and our team reviews it within 7 working days.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="guides/building-a-connector.html">Developer guide</a>
+      <a class="btn" href="guides/contributing.html">Add your connector</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="pad">
+    <span>© <!--YEAR--> TestMu AI. LambdaTest is now TestMu AI.</span>
+    <nav aria-label="Legal">
+      <a href="https://www.testmuai.com/legal/terms-of-service/">Terms of service</a>
+      <a href="https://www.testmuai.com/legal/privacy/">Privacy policy</a>
+      <a href="https://www.testmuai.com/legal/cookie/">Cookie policy</a>
+    </nav>
+  </div>
+</footer>
 
 <div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="d-name"></aside>
-<!-- Shown in the drawer by the "Add your connector" button, and when the page opens at #list-yours. -->
-<template id="add-connector">
-  <div class="drawer-head">
-    <div><h2 id="d-name">Add your connector</h2><div class="vendor">Built something that works with one of our products? Two steps get it into the marketplace.</div></div>
-    <button class="btn close" type="button" id="close" aria-label="Close">Close</button>
-  </div>
-  <ol class="steps">
-    <li class="step">
-      <span class="step-n">Step 1</span>
-      <h3>Build it</h3>
-      <p>Build on Kane CLI and Rook, agent-to-agent testing or Browser Cloud, and how to sign users in. REST APIs, MCP and webhooks are covered too.</p>
-      <a class="btn" href="guides/building-a-connector.html">Developer guide</a>
-    </li>
-    <li class="step">
-      <span class="step-n">Step 2</span>
-      <h3>List it</h3>
-      <p>Add a <code>listings/&lt;id&gt;.yaml</code> file and a logo, and open a pull request. Checks run in about a minute, then our team reviews and merges it.</p>
-      <a class="btn" href="guides/contributing.html">Listing guide</a>
-    </li>
-  </ol>
-</template>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-name" hidden><!--DRAWER--></aside>
 
+<script src="assets/render.js"></script>
 <script>
-let CATALOG = null;
-let HEALTH = null;
-let RATINGS = null;
-// Filled in by build-site.js; used for the contributing guide and "report a problem" links.
+// Filled in by build-site.js.
 const REPO_URL = /*REPO_URL*/'';
-// Ratings are off until RATINGS_ENABLED=true at build time (repo variable in Actions).
-const RATINGS_ENABLED = /*RATINGS_ENABLED*/false;
-const logoSrc = l => l.logo;
+const BEST = /*BEST*/[];
 
-const state = { q: '', stages: new Set(), product: null, type: null, badge: null, minRating: null };
-// Minimum average ratings offered as filters.
-const RATING_STEPS = [4.5, 4, 3];
-const stageInfo = {};
-const label = (list, id) => (list.find(x => x.id === id) || { label: id }).label;
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const SHIELD = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1 2.5 3v4.2c0 3.4 2.3 6.3 5.5 7.3 3.2-1 5.5-3.9 5.5-7.3V3L8 1Zm-1 9.6L4.6 8.2l1-1L7 8.6l3.4-3.4 1 1L7 10.6Z"/></svg>';
+const R = window.Render;
+const PER_PAGE = 12;
+const ALL = { best: false, where: 'all', type: 'all', stage: 'all' };
+const state = { q: '', ...ALL, page: 1 };
+let CATALOG = null, CTX = null, PLACES_BY_ID = {}, STAGE_LABEL = {}, openId = null, lastFocus = null;
+const $ = (id) => document.getElementById(id);
+// <base href> points at the site root on every page, so links resolve from there even after the drawer changes the address.
+const ROOT = new URL(document.baseURI).pathname;
 
-const fmtDate = iso => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
-function ago(iso) {
-  const m = Math.round((Date.now() - new Date(iso)) / 60000);
-  if (m < 60) return `${Math.max(m, 1)} min ago`;
-  const h = Math.round(m / 60);
-  return h < 48 ? `${h} h ago` : `${Math.round(h / 24)} days ago`;
-}
-function ratingOf(l) { return RATINGS?.listings?.[l.id] || null; }
-const starStr = n => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
-function ratingLine(l) {
-  if (!RATINGS_ENABLED) return '';
-  const r = ratingOf(l);
-  if (!r) return '<span class="rating"><span class="muted">No ratings yet</span></span>';
-  return `<span class="rating" aria-label="Rated ${r.average} out of 5 from ${r.count} ratings"><span class="stars" aria-hidden="true">${starStr(r.average)}</span>${r.average.toFixed(1)}<span class="muted">(${r.count})</span></span>`;
-}
-function healthOf(l) { return HEALTH?.listings?.[l.id] || null; }
-function statusPill(l) {
-  const h = healthOf(l);
-  if (!h) return '<span class="status"><span class="dot"></span>Not checked yet</span>';
-  const text = { healthy: 'Healthy', degraded: 'Broken link', down: `Down since ${fmtDate(h.down_since)}` }[h.status];
-  return `<span class="status ${h.status}" title="Checked ${esc(ago(h.checked_at))}"><span class="dot"></span>${text}</span>`;
-}
-
-function matches(l, skip) {
-  if (state.q) {
-    const hay = [l.name, l.vendor.name, l.summary, l.id, l.integration.summary, l.integration.platform || '', ...(l.integration.capabilities || []), ...l.products.map(p => label(CATALOG.taxonomy.products, p)), ...l.stages.map(s => stageInfo[s]?.label)].join(' ').toLowerCase();
-    if (!state.q.split(/\s+/).every(w => hay.includes(w))) return false;
-  }
-  if (skip !== 'stages' && state.stages.size && !l.stages.some(s => state.stages.has(s))) return false;
-  if (skip !== 'product' && state.product && !l.products.includes(state.product)) return false;
-  if (skip !== 'type' && state.type && l.type !== state.type) return false;
-  if (skip !== 'badge' && state.badge && l.badge !== state.badge) return false;
-  if (skip !== 'rating' && state.minRating && !((ratingOf(l)?.average || 0) >= state.minRating)) return false;
-  return true;
-}
-
-// Filter dropdowns. Built once at boot; render() only updates checks, counts and labels,
-// so an open dropdown keeps its focus while the grid updates.
-// key: the state field; skip: the matches() argument that ignores this filter when counting.
-const CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-function filterDefs() {
+const TESTS = {
+  best: (l) => !state.best || CTX.best.has(l.id),
+  where: (l) => state.where === 'all' || PLACES_BY_ID[l.id].includes(state.where),
+  type: (l) => state.type === 'all' || l.type === state.type,
+  stage: (l) => state.stage === 'all' || l.stages.includes(state.stage),
+};
+function matchesQuery(l) {
+  if (!state.q) return true;
   const t = CATALOG.taxonomy;
-  const used = (field) => (x) => CATALOG.listings.some(l => [].concat(l[field]).includes(x.id));
-  const defs = [
-    { key: 'stages', skip: 'stages', label: 'Lifecycle stage', multi: true, field: 'stages',
-      groups: t.stage_groups.map(g => ({ id: g.id, label: g.label, items: g.values })) },
-    { key: 'product', skip: 'product', label: 'Works with', field: 'products', groups: [{ items: t.products.filter(used('products')) }] },
-    { key: 'type', skip: 'type', label: 'Type', field: 'type', groups: [{ items: t.types.filter(used('type')) }] },
-    { key: 'badge', skip: 'badge', label: 'Trust', field: 'badge', groups: [{ items: t.badges.filter(used('badge')) }] },
-  ];
-  if (CATALOG.listings.some(l => ratingOf(l))) {
-    defs.push({ key: 'minRating', skip: 'rating', label: 'Rating', rating: true,
-      groups: [{ items: RATING_STEPS.map(min => ({ id: String(min), label: `${min}★ & up` })) }] });
-  }
-  return defs;
+  const places = PLACES_BY_ID[l.id].map((p) => R.PLACES.find((x) => x.id === p).label);
+  const hay = [l.name, l.id, l.vendor.name, l.summary, l.integration.summary, l.integration.platform || '', R.label(t.types, l.type),
+    l.install.command || '', ...(l.integration.capabilities || []), ...l.products.map((p) => R.label(t.products, p)), ...places,
+    ...l.stages.map((s) => STAGE_LABEL[s] || s)].join(' ').toLowerCase();
+  return state.q.split(/\s+/).every((w) => hay.includes(w));
 }
-let FILTERS = [];
-function buildFilters() {
-  FILTERS = filterDefs();
-  document.getElementById('filters').innerHTML = FILTERS.map(f => {
-    const opt = (x) => `<label class="dd-opt"><input type="${f.multi ? 'checkbox' : 'radio'}" name="${f.key}" value="${esc(x.id)}"><span>${esc(x.label)}</span><span class="n"></span></label>`;
-    const groups = f.groups.map(g => g.label
-      ? `<fieldset><legend class="${g.id}"><b>${esc(g.id.toUpperCase())}</b>${esc(g.label)}</legend>${g.items.map(opt).join('')}</fieldset>`
-      : `<fieldset>${f.multi ? '' : `<label class="dd-opt"><input type="radio" name="${f.key}" value=""><span>Any</span></label>`}${g.items.map(opt).join('')}</fieldset>`).join('');
-    return `<div class="dd" data-key="${f.key}">
-      <button class="dd-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dd-${f.key}"><span class="dd-label">${esc(f.label)}</span><span class="dd-value"></span>${CHEVRON}</button>
-      <div class="dd-panel" id="dd-${f.key}" role="group" aria-label="${esc(f.label)}" hidden>${groups}
-        ${f.multi ? `<div class="dd-foot"><button class="link-btn" type="button" data-clear="${f.key}">Clear</button></div>` : ''}
-      </div>
-    </div>`;
-  }).join('');
-}
-function selected(f) {
-  if (f.multi) return [...state[f.key]];
-  return state[f.key] == null ? [] : [String(state[f.key])];
-}
-function optionLabel(f, id) {
-  for (const g of f.groups) { const x = g.items.find(i => String(i.id) === id); if (x) return x.label; }
-  return id;
-}
-function updateFilters() {
-  for (const f of FILTERS) {
-    const pool = CATALOG.listings.filter(l => matches(l, f.skip));
-    const dd = document.querySelector(`.dd[data-key="${f.key}"]`);
-    const sel = selected(f);
-    dd.querySelectorAll('input').forEach(input => {
-      input.checked = input.value === '' ? sel.length === 0 : sel.includes(input.value);
-      if (!input.value) return;
-      const n = f.rating
-        ? pool.filter(l => (ratingOf(l)?.average || 0) >= Number(input.value)).length
-        : pool.filter(l => [].concat(l[f.field]).includes(input.value)).length;
-      const row = input.closest('.dd-opt');
-      row.querySelector('.n').textContent = n;
-      row.classList.toggle('empty', n === 0);
-    });
-    const btn = dd.querySelector('.dd-btn');
-    btn.classList.toggle('active', sel.length > 0);
-    // Single choice reads "Works with: SmartUI"; multi-select shows a count badge.
-    dd.querySelector('.dd-label').textContent = sel.length && !f.multi ? `${f.label}:` : f.label;
-    dd.querySelector('.dd-value').innerHTML = !sel.length ? ''
-      : f.multi ? `<span class="dd-count">${sel.length}</span>` : esc(optionLabel(f, sel[0]));
-    btn.setAttribute('aria-label', `${f.label}${sel.length ? `, ${sel.length} selected` : ''}`);
-  }
-  // Selections are hidden once a dropdown closes, so list them as removable chips.
-  document.getElementById('active-filters').innerHTML = FILTERS.flatMap(f => selected(f).map(id =>
-    `<button class="chip" type="button" data-remove="${f.key}" data-value="${esc(id)}" aria-label="Remove filter ${esc(optionLabel(f, id))}">${esc(optionLabel(f, id))}<span class="x" aria-hidden="true">×</span></button>`)).join('');
-}
-function setFilter(key, value, on) {
-  const f = FILTERS.find(x => x.key === key);
-  if (f.multi) on ? state[key].add(value) : state[key].delete(value);
-  else state[key] = !on || value === '' ? null : f.rating ? Number(value) : value;
-  render();
-}
-function openDropdown(dd) {
-  closeDropdowns(dd);
-  const btn = dd.querySelector('.dd-btn'), panel = dd.querySelector('.dd-panel');
-  btn.setAttribute('aria-expanded', 'true');
-  panel.hidden = false;
-  panel.classList.remove('align-right');
-  if (panel.getBoundingClientRect().right > innerWidth - 8) panel.classList.add('align-right');
-  (panel.querySelector('input:checked') || panel.querySelector('input'))?.focus();
-}
-function closeDropdowns(except) {
-  document.querySelectorAll('.dd').forEach(dd => {
-    if (dd === except) return;
-    dd.querySelector('.dd-btn').setAttribute('aria-expanded', 'false');
-    dd.querySelector('.dd-panel').hidden = true;
-  });
-}
+// Listings that pass every filter except `skip`: what a filter's counts are taken from.
+const except = (searched, skip) => searched.filter((l) => Object.keys(TESTS).every((k) => k === skip || TESTS[k](l)));
+const anyFilter = () => state.best || state.where !== 'all' || state.type !== 'all' || state.stage !== 'all';
 
-function card(l) {
-  const stages = l.stages.slice(0, 3).map(s => `<span class="tag ${stageInfo[s].group}">${esc(stageInfo[s].label)}</span>`).join('');
-  const more = l.stages.length > 3 ? `<span class="tag">+${l.stages.length - 3}</span>` : '';
-  return `<a class="card" href="connectors/${encodeURIComponent(l.id)}/">
-    <div class="card-top">
-      <img class="logo" src="${esc(logoSrc(l))}" alt="">
-      <div class="card-title"><h3>${esc(l.name)}</h3><div class="vendor">${l.vendor.logo ? `<img class="vendor-logo" src="${esc(l.vendor.logo)}" alt="">` : ''}<span>${esc(l.vendor.name)}</span></div></div>
-      <span class="badge ${l.badge}">${CATALOG.taxonomy.badges.find(b => b.id === l.badge)?.verified_registry ? SHIELD : ''}${esc(label(CATALOG.taxonomy.badges, l.badge))}</span>
+function row(label, count, on, attrs) {
+  return `<button class="f-row" type="button" ${attrs} aria-pressed="${on}"${!on && count === 0 ? ' disabled' : ''}><span>${R.esc(label)}</span><span>${count}</span></button>`;
+}
+function renderFilters(searched) {
+  const t = CATALOG.taxonomy;
+  const pool = { where: except(searched, 'where'), type: except(searched, 'type'), stage: except(searched, 'stage') };
+  const types = R.TYPE_ORDER.filter((id) => CATALOG.listings.some((l) => l.type === id));
+  $('filters').innerHTML = `<div class="group">
+      ${row('All connectors', searched.length, !anyFilter(), 'data-reset')}
+      ${row('Best', except(searched, 'best').filter((l) => CTX.best.has(l.id)).length, state.best, 'data-best')}
     </div>
-    <p class="summary" title="${esc(l.summary || '')}">${esc(l.summary || '')}</p>
-    <div class="works">${l.integration.platform ? `<strong class="plat">${esc(l.integration.platform)}</strong> ⇄ ` : 'Works with '}${l.products.map(p => `<strong>${esc(label(CATALOG.taxonomy.products, p))}</strong>`).join(', ')}</div>
-    <div class="meta"><span class="tag">${esc(label(CATALOG.taxonomy.types, l.type))}</span>${stages}${more}</div>
-    <div class="card-foot">${ratingLine(l)}${statusPill(l)}</div>
-  </a>`;
+    <div class="group" role="group" aria-label="Where you use it"><h3>Where you use it</h3>
+      ${R.PLACES.map((p) => row(p.label, pool.where.filter((l) => PLACES_BY_ID[l.id].includes(p.id)).length, state.where === p.id, `data-key="where" data-value="${p.id}"`)).join('')}
+    </div>
+    <div class="group" role="group" aria-label="Type"><h3>Type</h3>
+      ${types.map((id) => row(`${R.label(t.types, id)}s`, pool.type.filter((l) => l.type === id).length, state.type === id, `data-key="type" data-value="${id}"`)).join('')}
+    </div>
+    <div class="group" role="group" aria-label="Stage"><h3>Stage</h3>
+      ${t.stage_groups.map((g) => `<span class="sub">${R.esc(g.label)}</span>${g.values.map((v) => row(v.label, pool.stage.filter((l) => l.stages.includes(v.id)).length, state.stage === v.id, `data-key="stage" data-value="${v.id}"`)).join('')}`).join('')}
+    </div>`;
 }
 
 function render() {
-  const shown = CATALOG.listings.filter(l => matches(l));
-  const order = { official: 0, verified: 1, community: 2 };
-  shown.sort((a, b) => (order[a.badge] ?? 9) - (order[b.badge] ?? 9) || a.name.localeCompare(b.name));
-  document.getElementById('grid').innerHTML = shown.length ? shown.map(card).join('')
-    : `<div class="empty-state">No connectors match these filters yet. <button class="link-btn" type="button" data-reset>Clear all filters</button> or ${REPO_URL ? `<a href="${esc(REPO_URL)}/issues/new?template=request-connector.yml" target="_blank" rel="noopener" style="color:var(--accent)">request one</a>` : '<button class="link-btn" type="button" data-add>add yours</button>'}.</div>`;
-  const filtered = state.q || state.stages.size || state.product || state.type || state.badge || state.minRating;
-  document.getElementById('count').innerHTML = filtered
-    ? `<strong>${shown.length}</strong> of ${CATALOG.count} connectors`
-    : `<strong>${CATALOG.count}</strong> connectors`;
-  document.querySelector('.results-bar [data-reset]').hidden = !filtered;
-  updateFilters();
+  const searched = CATALOG.listings.filter(matchesQuery);
+  const shown = R.sortListings(except(searched, null), BEST);
+  const pageCount = Math.max(1, Math.ceil(shown.length / PER_PAGE));
+  state.page = Math.min(Math.max(1, state.page), pageCount);
+  const start = (state.page - 1) * PER_PAGE;
+  const visible = shown.slice(start, start + PER_PAGE);
+
+  renderFilters(searched);
+  $('cat-title').textContent = anyFilter() ? 'Matching connectors' : 'All connectors';
+  $('count').textContent = `${shown.length} ${shown.length === 1 ? 'connector' : 'connectors'}`;
+  $('clear').hidden = !anyFilter();
+  $('grid').innerHTML = visible.length ? visible.map((l) => R.card(l, CTX)).join('')
+    : `<p class="empty">Nothing matches. Clear the search or pick another filter${REPO_URL ? `, or <a href="${R.esc(REPO_URL)}/issues/new?template=request-connector.yml" target="_blank" rel="noopener">request a connector</a>` : ''}.</p>`;
+
+  $('pager').hidden = pageCount < 2;
+  $('range').textContent = shown.length ? `Showing ${start + 1}–${start + visible.length} of ${shown.length}` : '';
+  const arrow = (d) => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const nums = [];
+  for (let i = 1; i <= pageCount; i++) nums.push(`<button type="button" data-page="${i}" aria-label="Page ${i}"${i === state.page ? ' aria-current="page"' : ''}>${i}</button>`);
+  $('pages').innerHTML = `<button type="button" data-page="${state.page - 1}"${state.page === 1 ? ' disabled' : ''}>${arrow('M10 4L6 8l4 4')}Previous</button>${nums.join('')}<button type="button" data-page="${state.page + 1}"${state.page === pageCount ? ' disabled' : ''}>Next${arrow('M6 4l4 4-4 4')}</button>`;
 }
 
-let lastFocus = null;
-const ADD_HASH = 'list-yours';
-function openAddDrawer() {
-  const d = document.getElementById('drawer');
-  d.replaceChildren(document.getElementById('add-connector').content.cloneNode(true));
-  showDrawer(ADD_HASH);
+// Filters and the page number live in the query string, so a filtered view can be shared too.
+function query() {
+  const p = new URLSearchParams();
+  if (state.q) p.set('q', state.q);
+  if (state.best) p.set('best', '1');
+  for (const k of ['where', 'type', 'stage']) if (state[k] !== 'all') p.set(k, state[k]);
+  if (state.page > 1) p.set('page', state.page);
+  const s = p.toString();
+  return s ? `?${s}` : '';
 }
-function showDrawer(hash) {
-  document.getElementById('close').onclick = closeDrawer;
-  lastFocus = document.activeElement;
-  history.replaceState(null, '', '#' + hash);
-  document.getElementById('drawer').hidden = false; document.getElementById('scrim').hidden = false;
-  document.getElementById('close').focus({ preventScroll: true });
-}
-function closeDrawer() {
-  history.replaceState(null, '', location.pathname + location.search);
-  document.getElementById('drawer').hidden = true; document.getElementById('scrim').hidden = true;
-  lastFocus?.focus();
+function update(changes, { keepPage } = {}) {
+  Object.assign(state, changes);
+  if (!keepPage) state.page = 1;
+  render();
+  history.replaceState(history.state, '', (openId ? `${ROOT}${openId}/` : ROOT) + query());
 }
 
-document.getElementById('q').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); render(); });
-document.addEventListener('click', e => {
-  // A click outside any dropdown closes the open one.
-  if (!e.target.closest('.dd')) closeDropdowns();
-  const t = e.target.closest('.dd-btn,[data-clear],[data-remove],[data-add],[data-reset]');
+function openDrawer(id, { tab, push = true } = {}) {
+  const l = CATALOG.listings.find((x) => x.id === id);
+  if (!l) return;
+  if (!openId) lastFocus = document.activeElement;
+  openId = id;
+  if (push) history.pushState({ id }, '', `${ROOT}${id}/`);
+  $('drawer').innerHTML = R.drawer(l, { ...CTX, tab });
+  $('drawer').hidden = false; $('scrim').hidden = false;
+  document.body.classList.add('drawer-open');
+  document.title = `${l.name} · Connectors & Plugins · TestMu AI`;
+  $('drawer').querySelector('[data-close]').focus({ preventScroll: true });
+}
+function closeDrawer({ push = true } = {}) {
+  if (!openId) return;
+  openId = null;
+  $('drawer').hidden = true; $('scrim').hidden = true;
+  document.body.classList.remove('drawer-open');
+  document.title = 'Connectors & Plugins · TestMu AI';
+  if (push) history.pushState({}, '', ROOT + query());
+  lastFocus?.focus?.();
+}
+// Which connector the address points at: <root><id>/ or, from older links, #<id>.
+function idFromUrl() {
+  const rest = decodeURIComponent(location.pathname.slice(ROOT.length)).replace(/\/(index\.html)?$/, '');
+  if (rest && !rest.includes('/')) return rest;
+  return decodeURIComponent(location.hash.slice(1));
+}
+
+async function copy(text, btn) {
+  const span = btn.querySelector('span') || btn;
+  const was = span.textContent;
+  try { await navigator.clipboard.writeText(text); span.textContent = 'Copied'; } catch { span.textContent = 'Press ⌘C'; }
+  setTimeout(() => (span.textContent = was), 1500);
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-reset],[data-best],[data-key],[data-page],[data-copy-snip],[data-close],[data-open-id],.tab,.card-link,#clear');
   if (!t) return;
-  if (t.classList.contains('dd-btn')) { const dd = t.closest('.dd'); t.getAttribute('aria-expanded') === 'true' ? closeDropdowns() : openDropdown(dd); }
-  else if (t.dataset.clear) { state[t.dataset.clear].clear(); render(); }
-  else if (t.dataset.remove) setFilter(t.dataset.remove, t.dataset.value, false);
-  else if ('add' in t.dataset) openAddDrawer();
-  else if ('reset' in t.dataset) { Object.assign(state, { q: '', product: null, type: null, badge: null, minRating: null }); state.stages.clear(); document.getElementById('q').value = ''; render(); }
+  if ('reset' in t.dataset || t.id === 'clear') update({ ...ALL });
+  else if ('best' in t.dataset) update({ best: !state.best });
+  else if (t.dataset.key) update({ [t.dataset.key]: state[t.dataset.key] === t.dataset.value ? 'all' : t.dataset.value });
+  else if (t.dataset.page) { update({ page: Number(t.dataset.page) }, { keepPage: true }); $('cat-title').scrollIntoView({ block: 'start' }); }
+  else if ('copySnip' in t.dataset) copy(t.closest('.code').querySelector('pre').textContent, t);
+  else if ('close' in t.dataset) closeDrawer();
+  else if (t.dataset.openId) openDrawer(t.dataset.openId, { tab: t.dataset.tab });
+  else if (t.classList.contains('tab')) {
+    t.parentElement.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    $('drawer').querySelectorAll('.snip').forEach((p) => (p.hidden = p.id !== t.getAttribute('aria-controls')));
+  } else if (t.classList.contains('card-link') && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) {
+    e.preventDefault();
+    openDrawer(t.closest('.card').dataset.id);
+  }
 });
-document.getElementById('scrim').onclick = closeDrawer;
-document.getElementById('filters').addEventListener('change', e => setFilter(e.target.name, e.target.value, e.target.checked));
+$('scrim').addEventListener('click', () => closeDrawer());
+$('q').addEventListener('input', (e) => update({ q: e.target.value.trim().toLowerCase() }));
+addEventListener('popstate', () => {
+  const id = idFromUrl();
+  if (id && CATALOG.listings.some((l) => l.id === id)) openDrawer(id, { push: false });
+  else closeDrawer({ push: false });
+});
 // userAgentData reports "macOS", navigator.platform "MacIntel": match either.
 const IS_MAC = /mac|iphone|ipad/i.test(navigator.userAgentData?.platform || navigator.platform);
-if (!IS_MAC) document.getElementById('search-key').textContent = 'Ctrl K';
-document.addEventListener('keydown', e => {
-  const openDd = document.querySelector('.dd-btn[aria-expanded="true"]');
-  if (e.key === 'Escape' && openDd) { closeDropdowns(); openDd.focus(); }
-  else if (e.key === 'Escape' && !document.getElementById('drawer').hidden) closeDrawer();
-  // ⌘K (Ctrl+K off macOS) jumps to search from anywhere on the page.
-  else if (e.key.toLowerCase() === 'k' && (IS_MAC ? e.metaKey : e.ctrlKey) && !e.altKey && !e.shiftKey) {
+if (!IS_MAC) $('search-key').textContent = 'Ctrl K';
+document.addEventListener('keydown', (e) => {
+  const typing = /^(input|textarea|select)$/i.test(e.target.tagName) || e.target.isContentEditable;
+  if (e.key === 'Escape' && openId) closeDrawer();
+  else if (e.key === 'Escape' && e.target === $('q') && $('q').value) { $('q').value = ''; update({ q: '' }); }
+  else if ((e.key.toLowerCase() === 'k' && (IS_MAC ? e.metaKey : e.ctrlKey) && !e.altKey && !e.shiftKey) || (e.key === '/' && !typing)) {
     e.preventDefault();
-    if (!document.getElementById('drawer').hidden) closeDrawer();
-    closeDropdowns();
-    const q = document.getElementById('q');
-    q.focus(); q.select();
+    closeDrawer();
+    $('q').focus(); $('q').select();
   }
 });
+
 async function boot() {
   try {
-    const [cat, health, ratings] = await Promise.all([
-      fetch('catalog.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-      fetch('health.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
-      RATINGS_ENABLED ? fetch('ratings.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null) : null,
-    ]);
-    CATALOG = cat; HEALTH = health; RATINGS = ratings;
-  } catch (err) {
-    document.getElementById('status-line').lastElementChild.textContent = 'Could not load the catalog. Refresh to try again.';
-    return;
+    CATALOG = await fetch('catalog.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  } catch {
+    return; // the cards built into the page stay usable as plain links
   }
-  CATALOG.taxonomy.stage_groups.forEach(g => g.values.forEach(v => stageInfo[v.id] = { ...v, group: g.id }));
-  // Count only listings on the page: ones failing for 7+ days are left out of catalog.json.
-  const shownHealth = HEALTH ? CATALOG.listings.map(l => HEALTH.listings[l.id]).filter(Boolean) : [];
-  const hc = HEALTH && Object.fromEntries(['healthy', 'degraded', 'down'].map(s => [s, shownHealth.filter(h => h.status === s).length]));
-  // Hero numbers, from the catalog: so they're always true for what's listed.
-  const covered = (field) => new Set(CATALOG.listings.flatMap(l => [].concat(l[field]))).size;
-  document.getElementById('stat-connectors').textContent = CATALOG.count;
-  document.getElementById('stat-products').textContent = `${covered('products')} of ${CATALOG.taxonomy.products.length}`;
-  document.getElementById('stat-stages').textContent = `${covered('stages')} of ${CATALOG.taxonomy.stage_groups.reduce((n, g) => n + g.values.length, 0)}`;
-  document.getElementById('stats').hidden = false;
-  // One health summary; the connector count lives in the results bar above the grid.
-  const line = document.getElementById('status-line');
-  if (hc) {
-    const worst = hc.down ? 'down' : hc.degraded ? 'degraded' : 'healthy';
-    const parts = hc.degraded || hc.down
-      ? [`${hc.healthy} healthy`, hc.degraded && `${hc.degraded} with a broken link`, hc.down && `${hc.down} down`].filter(Boolean).join(', ')
-      : `All ${hc.healthy} connectors healthy`;
-    line.className = `status-line ${worst}`;
-    line.lastElementChild.textContent = `${parts} · checked ${ago(HEALTH.checked_at)}`;
-  } else {
-    line.lastElementChild.textContent = 'Health checks run every 6 hours';
-  }
-  buildFilters();
-  const params = new URLSearchParams(location.search);
-  for (const key of ['product', 'type', 'badge']) if (params.get(key)) state[key] = params.get(key);
-  params.getAll('stage').forEach(s => state.stages.add(s));
+  CTX = { taxonomy: CATALOG.taxonomy, best: new Set(BEST), repoUrl: REPO_URL };
+  CATALOG.listings.forEach((l) => (PLACES_BY_ID[l.id] = R.placesOf(l, CATALOG.taxonomy.protocols)));
+  CATALOG.taxonomy.stage_groups.forEach((g) => g.values.forEach((v) => (STAGE_LABEL[v.id] = v.label)));
+  const p = new URLSearchParams(location.search);
+  state.q = (p.get('q') || '').toLowerCase();
+  $('q').value = state.q;
+  state.best = p.get('best') === '1';
+  if (R.PLACES.some((x) => x.id === p.get('where'))) state.where = p.get('where');
+  if (CATALOG.listings.some((l) => l.type === p.get('type'))) state.type = p.get('type');
+  if (STAGE_LABEL[p.get('stage')]) state.stage = p.get('stage');
+  state.page = Number(p.get('page')) || 1;
   render();
-  openFromHash();
-  // Same-page links and edits to the URL's #part don't reload the page.
-  addEventListener('hashchange', openFromHash);
-}
-function openFromHash() {
-  const id = decodeURIComponent(location.hash.slice(1));
-  if (id === ADD_HASH) openAddDrawer();
-  // Old links opened a connector in the drawer (#<id>); it has its own page now.
-  else if (id && CATALOG.listings.some(l => l.id === id)) location.replace(`connectors/${encodeURIComponent(id)}/`);
+  const id = document.body.dataset.open || idFromUrl();
+  if (id === 'list-yours' || id === 'build') $('build').scrollIntoView();
+  else if (id && CATALOG.listings.some((l) => l.id === id)) {
+    // Built with the drawer open: take over without adding a history entry.
+    openDrawer(id, { push: false });
+    if (location.hash) history.replaceState({ id }, '', `${ROOT}${id}/`);
+  }
 }
 boot();
 </script>
