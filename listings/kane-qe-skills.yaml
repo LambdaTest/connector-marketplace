@@ -29,7 +29,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/kane-claude-plugin.git
+  command: npx agentskillsforall@latest add LambdaTest/kane-claude-plugin
   auth: api-key
   env:
     - name: LT_USERNAME

@@ -27,7 +27,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill kobiton-migration-skill
+  command: npx agentskillsforall@latest add LambdaTest/agent-skills --skill kobiton-migration-skill
   auth: api-key
   env:
     - name: LT_USERNAME

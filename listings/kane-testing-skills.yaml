@@ -30,7 +30,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/kane-testing-skills.git
+  command: npx agentskillsforall@latest add LambdaTest/kane-testing-skills
   auth: none
 docs_url: https://github.com/LambdaTest/kane-testing-skills
 privacy_url: https://www.testmuai.com/legal/privacy/

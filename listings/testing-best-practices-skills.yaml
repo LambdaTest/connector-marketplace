@@ -30,7 +30,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill playwright-patterns-skill selenium-patterns-skill flaky-test-fixes-skill agent-testing-checks-skill
+  command: npx agentskillsforall@latest add LambdaTest/agent-skills --skill playwright-patterns-skill selenium-patterns-skill flaky-test-fixes-skill agent-testing-checks-skill
   auth: none
 docs_url: https://github.com/LambdaTest/agent-skills
 privacy_url: https://www.testmuai.com/legal/privacy/

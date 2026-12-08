@@ -35,7 +35,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git
+  command: npx agentskillsforall@latest add LambdaTest/agent-skills
   auth: api-key
   env:
     - name: LT_USERNAME
