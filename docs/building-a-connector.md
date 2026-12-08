@@ -267,6 +267,7 @@ Check that your connector and your listing agree:
 | How users sign in | `install.auth`: `basic` or `api-key` for username + access key, `oauth` for Kane CLI login or the MCP server |
 | How it connects | `protocols`: for example `stdio`, `rest`, `a2a`, `streamable-http` or `webhook` |
 | Env variables it reads | `install.env`, names only, such as `LT_USERNAME` and `LT_ACCESS_KEY` |
+| Anything else a user needs to install it | `install.notes`, up to four short notes shown under the install snippet |
 | Setup page with our product | `integration.docs_url` |
 
 Before you open the PR:

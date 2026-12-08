@@ -176,6 +176,18 @@
             "basic"
           ]
         },
+        "notes": {
+          "description": "Short notes shown under the install snippet, e.g. the command for another agent or a version requirement. Keep features in integration.capabilities.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 220
+          }
+        },
         "env": {
           "description": "Environment variables the user must set. Never put real values here.",
           "type": "array",

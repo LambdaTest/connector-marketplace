@@ -57,6 +57,7 @@ function cardPreview(l, taxonomy, logoBase) {
     ['Type', md(label(taxonomy.types, l.type))],
     ['Stages', (l.stages || []).map((s) => md(stageLabel(s))).join(', ')],
     ['Install', l.install?.url ? `remote: ${md(l.install.url)}` : l.install?.command ? `\`${String(l.install.command).replace(/`/g, "'")}\`` : ''],
+    (l.install?.notes || []).length ? ['Install notes', l.install.notes.map((n) => md(n)).join('<br>')] : null,
     ['Badge', md(label(taxonomy.badges, l.badge))],
   ].filter(Boolean);
   const caps = (l.integration?.capabilities || []).map((c) => `- ${md(c)}`).join('\n');

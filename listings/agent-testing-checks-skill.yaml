@@ -17,7 +17,6 @@ integration:
     - "Cover prompt injection and data handling"
     - "Assert on output that changes from run to run"
     - "Run the checks against your agent with Rook"
-    - Asks which coding agents to install for; in CI or from an agent, add -y -a <agent>
 type: agent-skill
 stages:
   - code-review
@@ -26,7 +25,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills --skill agent-testing-checks-skill
+  command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills -y -a claude-code codex --skill agent-testing-checks-skill
   auth: api-key
   env:
     - name: LT_USERNAME
@@ -36,9 +35,11 @@ install:
       description: Your access key from the account settings page, for unattended Rook sign-in in CI.
       required: false
       secret: true
+  notes:
+    - "Installs for Claude Code and for agents that read .agents/skills, such as Codex, Cursor and Gemini CLI. Change the names after -a for other agents, or drop -y and -a to be asked."
 docs_url: https://www.testmuai.com/support/docs/agent-skills/
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:
   url: https://github.com/LambdaTest/agent-skills/issues
-logo: logos/testing-best-practices-skills.svg
+logo: logos/agent-testing-checks-skill.svg
 badge: community

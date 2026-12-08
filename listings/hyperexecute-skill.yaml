@@ -19,7 +19,6 @@ integration:
     - Download logs, reports and artifacts to debug a failed job
     - Add a validate and run stage to your CI pipeline
     - Tune autosplit, concurrency, caching and retries
-    - Asks which coding agents to install for; in CI or from an agent, add -y -a <agent>
 type: agent-skill
 stages:
   - test-environment
@@ -29,7 +28,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills --skill hyperexecute-skill
+  command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills -y -a claude-code codex --skill hyperexecute-skill
   auth: api-key
   env:
     - name: LT_USERNAME
@@ -39,6 +38,8 @@ install:
       description: Your access key from the account settings page.
       required: true
       secret: true
+  notes:
+    - "Installs for Claude Code and for agents that read .agents/skills, such as Codex, Cursor and Gemini CLI. Change the names after -a for other agents, or drop -y and -a to be asked."
 docs_url: https://www.testmuai.com/support/docs/agent-skills/
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:

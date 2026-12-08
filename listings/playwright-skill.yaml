@@ -17,7 +17,6 @@ integration:
     - "Write Playwright tests in TypeScript, JavaScript, Python, Java or C#"
     - "Run the same tests locally or on cloud browsers"
     - "Run on real mobile devices in the cloud"
-    - Asks which coding agents to install for; in CI or from an agent, add -y -a <agent>
 type: agent-skill
 stages:
   - development
@@ -26,7 +25,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills --skill playwright-skill
+  command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills -y -a claude-code codex --skill playwright-skill
   auth: api-key
   env:
     - name: LT_USERNAME
@@ -36,9 +35,11 @@ install:
       description: Your access key from the account settings page, for cloud runs.
       required: false
       secret: true
+  notes:
+    - "Installs for Claude Code and for agents that read .agents/skills, such as Codex, Cursor and Gemini CLI. Change the names after -a for other agents, or drop -y and -a to be asked."
 docs_url: https://www.testmuai.com/support/docs/agent-skills/
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:
   url: https://github.com/LambdaTest/agent-skills/issues
-logo: logos/testmu-agent-skills.svg
+logo: logos/playwright-skill.svg
 badge: community

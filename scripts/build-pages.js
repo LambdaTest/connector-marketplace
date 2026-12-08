@@ -68,6 +68,7 @@ function connectorPage(l, catalog, { repoUrl }) {
   const typeLabel = label(t.types, l.type);
   const snips = snippets(l, t.protocols);
   const env = l.install.env || [];
+  const notes = l.install.notes || [];
   const caps = l.integration.capabilities || [];
   const root = '../../';
   const vendorLogo = l.vendor.logo ? `<img class="vendor-logo" src="${root}${esc(l.vendor.logo)}" alt="">` : '';
@@ -106,6 +107,7 @@ function connectorPage(l, catalog, { repoUrl }) {
         <h2>Install</h2>
         <div class="tabs" role="tablist">${snips.map(([name], i) => `<button class="tab" type="button" role="tab" aria-selected="${i === 0}" aria-controls="snip-${i}">${esc(name)}</button>`).join('')}</div>
         <div class="code"><button class="copy" type="button" id="copy">Copy</button>${snips.map(([, text], i) => `<pre class="snip" id="snip-${i}" role="tabpanel"${i ? ' hidden' : ''}>${esc(text)}</pre>`).join('')}</div>
+        ${notes.length ? `<ul class="caps install-notes">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
       </section>
 
       ${env.length ? `<section class="section"><h2>You'll need</h2><div class="env">${env.map((e) => `<div><code>${esc(e.name)}</code>${e.required ? '' : ' <span style="color:var(--muted)">(optional)</span>'} · ${esc(e.description)}</div>`).join('')}</div></section>` : ''}

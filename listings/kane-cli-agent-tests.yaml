@@ -18,9 +18,6 @@ integration:
     - Run tests with your own runner, or on real browsers with Kane CLI
     - Triage flaky and failing tests and repair the path, not the check
     - Write the Tested section of a pull request from real results
-    - "Codex, step 1: codex plugin marketplace add LambdaTest/kane-cli-plugin"
-    - "Codex, step 2: codex plugin add kane-cli-testmu@kane-cli-plugin"
-    - For Cursor, Gemini CLI or Copilot CLI, use the Kane Testing Skills listing
 type: agent-skill
 stages:
   - requirements
@@ -41,6 +38,9 @@ install:
       description: Your access key from the account settings page, for unattended sign-in in CI.
       required: false
       secret: true
+  notes:
+    - "In Codex, run codex plugin marketplace add LambdaTest/kane-cli-plugin, then codex plugin add kane-cli-testmu@kane-cli-plugin."
+    - "For Cursor, Gemini CLI or Copilot CLI, use the Kane Testing Skills listing."
 docs_url: https://github.com/LambdaTest/kane-cli-plugin
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:

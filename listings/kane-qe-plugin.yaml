@@ -18,7 +18,6 @@ integration:
     - Ask whether the last Kane test passed and why it failed
     - Check which acceptance criteria in a PRD are covered
     - Run a browser test of the change Claude just made
-    - Claude Code only, on a recent version; for other agents use the Kane QE Skills listing
 type: plugin
 stages:
   - development
@@ -38,6 +37,9 @@ install:
       description: Your access key from the account settings page, for unattended sign-in in CI.
       required: false
       secret: true
+  notes:
+    - "Claude Code only, on a recent version."
+    - "For other agents, use the Kane QE Skills listing."
 docs_url: https://github.com/LambdaTest/kane-claude-plugin
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:

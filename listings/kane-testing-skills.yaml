@@ -19,7 +19,6 @@ integration:
     - Classify a failing or flaky test before changing it
     - Write the Tested section of a pull request with an evidence link
     - Works in Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot CLI
-    - Asks which coding agents to install for; in CI or from an agent, add -y -a <agent>
 type: agent-skill
 stages:
   - requirements
@@ -30,7 +29,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add LambdaTest/kane-testing-skills
+  command: npx agentskillsforall@1.5.3 add LambdaTest/kane-testing-skills -y -a claude-code codex
   auth: api-key
   env:
     - name: LT_USERNAME
@@ -40,6 +39,8 @@ install:
       description: Your access key from the account settings page, for the optional Kane CLI check in CI.
       required: false
       secret: true
+  notes:
+    - "Installs for Claude Code and for agents that read .agents/skills, such as Codex, Cursor and Gemini CLI. Change the names after -a for other agents, or drop -y and -a to be asked."
 docs_url: https://github.com/LambdaTest/kane-testing-skills
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:

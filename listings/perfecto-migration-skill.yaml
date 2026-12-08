@@ -18,7 +18,6 @@ integration:
     - "Replace Reportium reporting SDK and Quantum framework calls"
     - "Replace Perfecto Connect with the TestMu AI tunnel"
     - Keeps the same tests, framework and language
-    - Asks which coding agents to install for; in CI or from an agent, add -y -a <agent>
 type: agent-skill
 stages:
   - maintenance
@@ -28,7 +27,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills --skill perfecto-migration-skill
+  command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills -y -a claude-code codex --skill perfecto-migration-skill
   auth: api-key
   env:
     - name: LT_USERNAME
@@ -38,9 +37,11 @@ install:
       description: Your access key from the account settings page.
       required: true
       secret: true
+  notes:
+    - "Installs for Claude Code and for agents that read .agents/skills, such as Codex, Cursor and Gemini CLI. Change the names after -a for other agents, or drop -y and -a to be asked."
 docs_url: https://www.testmuai.com/support/docs/agent-skills/
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:
   url: https://github.com/LambdaTest/agent-skills/issues
-logo: logos/testmu-migration-skills.svg
+logo: logos/perfecto-migration-skill.svg
 badge: community

@@ -27,14 +27,9 @@ protocols:
 install:
   url: https://www.npmjs.com/package/n8n-nodes-testmuai
   auth: api-key
-  env:
-    - name: LT_USERNAME
-      description: Your account username. Enter it in the node's TestMu AI credential in n8n, not as an environment variable.
-      required: true
-    - name: LT_ACCESS_KEY
-      description: Your access key from the account settings page. Enter it in the same n8n credential.
-      required: true
-      secret: true
+  notes:
+    - "In n8n, add a TestMu AI credential with your username and access key and pick it on the node. The node does not read environment variables."
+    - "Self-hosted n8n: Settings, Community Nodes, Install, then enter n8n-nodes-testmuai. On n8n Cloud, find it among the verified community nodes."
 docs_url: https://github.com/LambdaTest/n8n-nodes-testmuai
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:

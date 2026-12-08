@@ -19,7 +19,6 @@ integration:
     - See how much of a PRD's acceptance criteria is designed and proven
     - Test the last change in a real browser when you ask for it
     - Skills only, with no hooks, MCP server or code
-    - Asks which coding agents to install for; in CI or from an agent, add -y -a <agent>
 type: agent-skill
 stages:
   - development
@@ -29,7 +28,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add LambdaTest/kane-claude-plugin --skill kane-assurance kane-run-status kane-test-change
+  command: npx agentskillsforall@1.5.3 add LambdaTest/kane-claude-plugin -y -a claude-code codex --skill kane-assurance kane-run-status kane-test-change
   auth: api-key
   env:
     - name: LT_USERNAME
@@ -39,9 +38,11 @@ install:
       description: Your access key from the account settings page, for unattended sign-in in CI.
       required: false
       secret: true
+  notes:
+    - "Installs for Claude Code and for agents that read .agents/skills, such as Codex, Cursor and Gemini CLI. Change the names after -a for other agents, or drop -y and -a to be asked."
 docs_url: https://github.com/LambdaTest/kane-claude-plugin
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:
   url: https://github.com/LambdaTest/kane-claude-plugin/issues
 logo: logos/kane-qe-skills.png
-badge: official
+badge: community
