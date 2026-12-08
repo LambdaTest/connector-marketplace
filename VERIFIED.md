@@ -39,3 +39,6 @@ Open an issue that links your merged listing and says it is ready for verificati
 | `rook-skills` | _pending_ | _pending_ | First-party |
 | `testmu-agent-skills` | _pending_ | _pending_ | First-party |
 | `testmu-migration-skills` | _pending_ | _pending_ | First-party |
+| `hyperexecute-skill` | _pending_ | _pending_ | First-party |
+| `smartui-skill` | _pending_ | _pending_ | First-party |
+| `accessibility-skill` | _pending_ | _pending_ | First-party |
