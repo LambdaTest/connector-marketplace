@@ -1,0 +1,43 @@
+id: accessibility-skill
+name: Accessibility Testing Skill
+summary: Your coding agent adds WCAG accessibility scans to your Selenium, Playwright or Cypress tests on TestMu AI cloud.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - accessibility
+  - automation-cloud
+integration:
+  platform: Claude Code, Copilot, Cursor and more
+  summary: The agent turns on accessibility scanning through driver capabilities in the suite you already run on the cloud grid, either at chosen points or on every navigation. Results show on the Accessibility dashboard. Automated scans cover part of WCAG, not all of it.
+  docs_url: https://github.com/LambdaTest/agent-skills/tree/main/accessibility-skill
+  capabilities:
+    - Turn on WCAG 2.1 A or AA scans with a driver capability
+    - Scan at chosen points in a test or on every navigation
+    - Works with Selenium, Playwright and Cypress suites
+    - Include best-practice and needs-review issues when you want them
+type: agent-skill
+stages:
+  - test-execution
+  - test-reporting
+protocols:
+  - rest
+install:
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill accessibility-skill
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username.
+      required: true
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page.
+      required: true
+      secret: true
+docs_url: https://www.testmuai.com/support/docs/agent-skills/
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/agent-skills/issues
+logo: logos/accessibility-skill.svg
+badge: official

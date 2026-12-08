@@ -1,0 +1,36 @@
+id: testmu-n8n-node
+name: TestMu AI Node for n8n
+summary: A verified n8n community node that gives an AI Agent a real cloud browser to navigate, click, type and read pages.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - browser-cloud
+integration:
+  platform: n8n
+  summary: Wire the node into an n8n AI Agent's Tools socket and the agent drives Chrome, Firefox, Safari or Edge on TestMu AI Browser Cloud. Each session runs live, with video and logs on the dashboard, and works on n8n Cloud as well as self-hosted n8n.
+  docs_url: https://github.com/LambdaTest/n8n-nodes-testmuai
+  capabilities:
+    - Open a URL and read a numbered snapshot of the page
+    - Click and type into elements by their snapshot number
+    - Read text and capture screenshots
+    - Pick the browser, platform, version and region
+    - Release the cloud browser when the goal is done
+type: plugin
+stages:
+  - development
+  - test-execution
+protocols:
+  - rest
+install:
+  url: https://www.npmjs.com/package/n8n-nodes-testmuai
+  auth: api-key
+docs_url: https://github.com/LambdaTest/n8n-nodes-testmuai
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/n8n-nodes-testmuai/issues
+logo: logos/testmu-n8n-node.svg
+badge: official
+health_url: https://registry.npmjs.org/n8n-nodes-testmuai

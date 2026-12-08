@@ -1,0 +1,46 @@
+id: hyperexecute-skill
+name: HyperExecute Skill
+summary: Your coding agent analyzes the project, writes hyperexecute.yaml, validates it and runs the suite on HyperExecute.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - hyperexecute
+integration:
+  platform: Claude Code, Copilot, Cursor and more
+  summary: The agent runs the HyperExecute CLI end to end. It analyzes the repo, creates or repairs hyperexecute.yaml, validates it locally and with the CLI, asks before a real cloud job, then downloads logs and artifacts to debug failures and wires the job into CI.
+  docs_url: https://github.com/LambdaTest/agent-skills/tree/main/hyperexecute-skill
+  capabilities:
+    - Create or repair hyperexecute.yaml from the project's own test commands
+    - Validate the config locally and with the HyperExecute CLI before a run
+    - Run jobs for Playwright, Cypress, Selenium, Pytest and WebdriverIO suites
+    - Download logs, reports and artifacts to debug a failed job
+    - Add a validate and run stage to your CI pipeline
+    - Tune autosplit, concurrency, caching and retries
+type: agent-skill
+stages:
+  - test-environment
+  - test-execution
+  - defect-triage
+  - build
+protocols:
+  - rest
+install:
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill hyperexecute-skill
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username.
+      required: true
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page.
+      required: true
+      secret: true
+docs_url: https://www.testmuai.com/support/docs/agent-skills/
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/agent-skills/issues
+logo: logos/hyperexecute-skill.svg
+badge: official
