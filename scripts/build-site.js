@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 'use strict';
 
-// Builds the static marketplace site into dist/site/:
-//   index.html, catalog.json, logos/, assets/, connectors/<id>/, guides/, .nojekyll
+// Builds the static Connectors & Plugins site into dist/site/:
+//   index.html, <id>/ (one page per connector), connectors/<id>/ (redirects from the old address),
+//   catalog.json, logos/, assets/, guides/, .nojekyll, and sitemap.xml when SITE_URL is set.
 // health.json is written next to it by scripts/check-health.js.
 // The repo link comes from GITHUB_REPOSITORY in Actions, or REPO_URL locally.
+// SITE_URL is the public address of the page, e.g. https://www.testmuai.com/connectors/ (canonical links, sitemap).
+// site/best.json lists the connectors labelled Best, in the order they're shown first.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -33,19 +36,14 @@ function main() {
   const repoUrl =
     process.env.REPO_URL ||
     (process.env.GITHUB_REPOSITORY ? `${process.env.GITHUB_SERVER_URL || 'https://github.com'}/${process.env.GITHUB_REPOSITORY}` : '');
-  // Ratings stay off unless the RATINGS_ENABLED repo variable (or env var) is 'true'.
-  const ratingsEnabled = process.env.RATINGS_ENABLED === 'true';
-  const html = fs
-    .readFileSync(path.join(ROOT, 'site', 'index.html'), 'utf8')
-    .replace("/*REPO_URL*/''", JSON.stringify(repoUrl))
-    .replace('/*RATINGS_ENABLED*/false', String(ratingsEnabled));
-  fs.writeFileSync(path.join(out, 'index.html'), html);
+  const best = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'best.json'), 'utf8'));
+  const siteUrl = process.env.SITE_URL || '';
   fs.writeFileSync(path.join(out, '.nojekyll'), '');
   fs.cpSync(path.join(ROOT, 'site', 'assets'), path.join(out, 'assets'), { recursive: true });
-  const pages = buildPages(out, catalog, { repoUrl });
+  const pages = buildPages(out, catalog, { repoUrl, best, siteUrl });
   const guides = buildGuides(out, repoUrl);
 
-  console.log(`Built ${path.relative(ROOT, out)}/ with ${catalog.count} listing(s), ${pages} connector page(s) and ${guides.length} guide(s)${repoUrl ? ` (repo: ${repoUrl})` : ''}${ratingsEnabled ? ', ratings on' : ''}`);
+  console.log(`Built ${path.relative(ROOT, out)}/ with ${catalog.count} listing(s), ${pages} connector page(s) and ${guides.length} guide(s)${repoUrl ? ` (repo: ${repoUrl})` : ''}${siteUrl ? ` for ${siteUrl}` : ''}`);
   return 0;
 }
 

@@ -99,7 +99,7 @@ function page(guide, { body, toc }, repoUrl) {
     title: guide.title,
     root: '../',
     // "Add your connector" opens the steps drawer on the marketplace page.
-    crumbs: [{ label: 'Connector Marketplace', href: '../' }, { label: 'Add your connector', href: '../#list-yours' }, { label: guide.title }],
+    crumbs: [{ label: 'Connectors & Plugins', href: '../' }, { label: 'Add your connector', href: '../#build' }, { label: guide.title }],
     pager,
     narrow: true,
     css: GUIDE_CSS,

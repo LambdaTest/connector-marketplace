@@ -16,13 +16,17 @@ VERIFIED.md                  listings maintainers have tested; the only way to g
 scripts/                     validate, build-catalog, check-logos, scan-secrets, check-links, check-pr-scope
 examples/                    fictional partner listings to copy (validated, never published)
 docs/building-a-connector.md how a connector talks to our platform: Kane CLI, Rook, agent testing, Browser Cloud, APIs, auth
-site/index.html              the marketplace page (published to GitHub Pages)
-site/assets/base.css         shared styles for connector pages and guides
+site/index.html              the Connectors & Plugins page (published to GitHub Pages)
+site/assets/render.js        cards and the details drawer, shared by the build and the browser
+site/assets/base.css         shared styles for the guides
+site/best.json               the connectors labelled Best, in the order they're shown first
 tests/                       unit tests and broken fixtures
 ```
 
-The site build also writes one page per connector (`connectors/<id>/`, `scripts/build-pages.js`)
-and the two partner guides (`guides/`, `scripts/build-guides.js`), all with breadcrumbs.
+The site build also writes one page per connector (`<id>/`, `scripts/build-pages.js`): the same page
+with that connector's drawer open, so its address can be shared. The old `connectors/<id>/` addresses
+redirect there. Set `SITE_URL` (for example `https://www.testmuai.com/connectors/`) to add canonical
+links and a sitemap. It also builds the two partner guides (`guides/`, `scripts/build-guides.js`).
 
 ## Listing format
 

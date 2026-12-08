@@ -1,6 +1,6 @@
 'use strict';
 
-// The HTML shell shared by generated pages (connector pages and guides):
+// The HTML shell for the guides:
 // head, shared stylesheet, breadcrumb and optional step navigation.
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -23,10 +23,10 @@ function shell({ title, description, root, crumbs, pager = '', body, css = '', s
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · TestMu AI Connector Marketplace</title>
+<title>${esc(title)} · Connectors &amp; Plugins · TestMu AI</title>
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="${root}assets/base.css">
 ${css ? `<style>\n${css}\n</style>\n` : ''}</head>
 <body>
