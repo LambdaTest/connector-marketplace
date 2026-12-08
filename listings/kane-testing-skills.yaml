@@ -29,8 +29,18 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/kane-testing-skills.git
-  auth: none
+  command: npx agentskillsforall@1.5.3 add LambdaTest/kane-testing-skills -y -a claude-code codex
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Only for the optional Kane CLI check in CI (kane-cli login --username and --access-key). The skills themselves need no account.
+      required: false
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page, for the optional Kane CLI check in CI.
+      required: false
+      secret: true
+  notes:
+    - "Installs for Claude Code and for agents that read .agents/skills, such as Codex, Cursor and Gemini CLI. Change the names after -a for other agents, or drop -y and -a to be asked."
 docs_url: https://github.com/LambdaTest/kane-testing-skills
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:

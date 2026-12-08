@@ -1,6 +1,6 @@
 id: kane-qe-skills
 name: Kane QE Skills
-summary: Ask Claude or Codex about your Kane CLI runs, failures and requirement coverage, and test the change it just made.
+summary: Ask your coding agent about your Kane CLI runs, failures and requirement coverage, and test the change it just made.
 vendor:
   name: TestMu AI
   url: https://www.testmuai.com
@@ -10,14 +10,15 @@ products:
   - kaneai
   - test-manager
 integration:
-  platform: Claude Code and Codex
-  summary: Three skills that read your Kane CLI project. Your coding agent tells you what a run is doing, why a test failed and where its evidence is, how much of your requirements is designed and proven, and runs a browser test for a change when you ask. Skills only, with no hooks, MCP server or code.
+  platform: Claude Code, Codex, Cursor and more
+  summary: Three skills that read your Kane CLI project. Ask what a run is doing, why a test failed and how much of your requirements is proven, or for a browser test of a change. The installer asks which coding agents to set them up for.
   docs_url: https://github.com/LambdaTest/kane-claude-plugin/tree/main/kane-qe-skills
   capabilities:
     - Ask whether a Kane CLI run is still going, passed or failed
     - Get the reason a test failed and a link to its evidence
     - See how much of a PRD's acceptance criteria is designed and proven
     - Test the last change in a real browser when you ask for it
+    - Skills only, with no hooks, MCP server or code
 type: agent-skill
 stages:
   - development
@@ -27,10 +28,21 @@ stages:
 protocols:
   - rest
 install:
-  command: claude plugin install kane-qe-skills --marketplace LambdaTest/kane-claude-plugin
+  command: npx agentskillsforall@1.5.3 add LambdaTest/kane-claude-plugin -y -a claude-code codex --skill kane-assurance kane-run-status kane-test-change
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username, for unattended sign-in in CI (kane-cli login --username and --access-key). Locally, sign in with kane-cli login --oauth instead.
+      required: false
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page, for unattended sign-in in CI.
+      required: false
+      secret: true
+  notes:
+    - "Installs for Claude Code and for agents that read .agents/skills, such as Codex, Cursor and Gemini CLI. Change the names after -a for other agents, or drop -y and -a to be asked."
 docs_url: https://github.com/LambdaTest/kane-claude-plugin
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:
   url: https://github.com/LambdaTest/kane-claude-plugin/issues
 logo: logos/kane-qe-skills.png
-badge: official
+badge: community

@@ -52,3 +52,13 @@ test('vendor logo shows next to the vendor name on the page', () => {
   const noLogo = { ...byId('testmu-mcp'), vendor: { ...byId('testmu-mcp').vendor, logo: undefined } };
   assert.ok(!connectorPage(noLogo, catalog, { repoUrl: '' }).includes('vendor-logo"'));
 });
+
+test('install notes show under the install snippet, escaped, and not among capabilities', () => {
+  const l = { ...byId('kane-cli'), install: { ...byId('kane-cli').install, notes: ['Needs Node.js 18 or newer', '<b>x</b>'] } };
+  const html = connectorPage(l, catalog, { repoUrl: '' });
+  const list = html.match(/<ul class="caps install-notes">(.*?)<\/ul>/s);
+  assert.ok(list, 'notes list is rendered');
+  assert.ok(list[1].includes('<li>Needs Node.js 18 or newer</li>'));
+  assert.ok(list[1].includes('&lt;b&gt;x&lt;/b&gt;'));
+  assert.ok(!connectorPage(byId('kane-cli'), catalog, { repoUrl: '' }).includes('install-notes'));
+});

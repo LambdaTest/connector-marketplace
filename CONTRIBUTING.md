@@ -133,6 +133,7 @@ Values marked *taxonomy* must be ids from [`taxonomy.yaml`](taxonomy.yaml). If n
 | `install.command` | One of url or command | Command that starts it locally, with a pinned version |
 | `install.auth` | No | `none`, `oauth`, `api-key` or `basic` |
 | `install.env` | No | Variable **names** users must set, with a description. Never values. |
+| `install.notes` | No | 1–4 short notes shown under the install snippet, such as the command for another agent or a version requirement. Keep features in `integration.capabilities`. |
 | `install.registry_name` | No | Name in the official MCP Registry, if published there |
 | `docs_url` | Yes | Main documentation |
 | `privacy_url` | Yes | Privacy policy |

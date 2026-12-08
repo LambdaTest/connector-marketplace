@@ -1,0 +1,44 @@
+id: appium-skill
+name: Appium Skill
+summary: Your coding agent writes Appium tests for Android and iOS that run on emulators and on TestMu AI real devices.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - real-device-cloud
+integration:
+  platform: Claude Code, Copilot, Cursor and more
+  summary: "The agent writes Appium mobile automation for Android and iOS in Java, Python or JavaScript, and sets it up for local emulators and for real devices in the cloud."
+  docs_url: https://github.com/LambdaTest/agent-skills/tree/main/appium-skill
+  capabilities:
+    - "Write Appium tests for Android and iOS in Java, Python or JavaScript"
+    - "Run on local emulators and simulators"
+    - "Add the capabilities and app upload for real cloud devices"
+type: agent-skill
+stages:
+  - development
+  - test-design
+  - test-execution
+protocols:
+  - rest
+install:
+  command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills -y -a claude-code codex --skill appium-skill
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username. Needed for cloud runs only; local runs need no account.
+      required: false
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page, for cloud runs.
+      required: false
+      secret: true
+  notes:
+    - "Installs for Claude Code and for agents that read .agents/skills, such as Codex, Cursor and Gemini CLI. Change the names after -a for other agents, or drop -y and -a to be asked."
+docs_url: https://www.testmuai.com/support/docs/agent-skills/
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/agent-skills/issues
+logo: logos/appium-skill.svg
+badge: community

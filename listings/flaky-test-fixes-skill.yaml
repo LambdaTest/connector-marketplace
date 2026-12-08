@@ -1,0 +1,45 @@
+id: flaky-test-fixes-skill
+name: Flaky Test Fixes Skill
+summary: Your coding agent finds why a test is flaky before fixing it, then proves the fix.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - kaneai
+integration:
+  platform: Claude Code, Copilot, Cursor and more
+  summary: "A diagnosis-first procedure for flaky tests in Playwright, Selenium, Cypress, WebdriverIO, Jest or pytest suites. The agent reproduces and measures the failure, classifies the cause, fixes that cause and proves the fix, with a real-browser check in Kane CLI."
+  docs_url: https://github.com/LambdaTest/agent-skills/tree/main/flaky-test-fixes-skill
+  capabilities:
+    - "Reproduce an intermittent failure and measure how often it fails"
+    - "Classify the cause before changing the test"
+    - "Fix the cause, not the symptom, and prove the fix"
+    - "Verify the behaviour in a real browser with Kane CLI"
+type: agent-skill
+stages:
+  - code-review
+  - defect-triage
+  - maintenance
+protocols:
+  - rest
+install:
+  command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills -y -a claude-code codex --skill flaky-test-fixes-skill
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username, for the Kane CLI check in CI (kane-cli login --username and --access-key). Locally, sign in with kane-cli login --oauth.
+      required: false
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page, for the Kane CLI check in CI.
+      required: false
+      secret: true
+  notes:
+    - "Installs for Claude Code and for agents that read .agents/skills, such as Codex, Cursor and Gemini CLI. Change the names after -a for other agents, or drop -y and -a to be asked."
+docs_url: https://www.testmuai.com/support/docs/agent-skills/
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/agent-skills/issues
+logo: logos/flaky-test-fixes-skill.svg
+badge: community

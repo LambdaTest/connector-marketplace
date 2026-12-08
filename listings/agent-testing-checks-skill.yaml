@@ -1,0 +1,45 @@
+id: agent-testing-checks-skill
+name: Agent Testing Checks Skill
+summary: Your coding agent plans what to test in an AI agent and runs the checks with Rook.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - agent-assurance
+integration:
+  platform: Claude Code, Copilot, Cursor and more
+  summary: "A coverage checklist and review rules for testing a chatbot, support assistant, voice agent or tool-calling agent. Covers grounding, tool calls, side effects, multi-turn behaviour, prompt injection and data handling, and runs the checks with Rook."
+  docs_url: https://github.com/LambdaTest/agent-skills/tree/main/agent-testing-checks-skill
+  capabilities:
+    - "Plan coverage for grounding, tool calls, side effects and multi-turn behaviour"
+    - "Cover prompt injection and data handling"
+    - "Assert on output that changes from run to run"
+    - "Run the checks against your agent with Rook"
+type: agent-skill
+stages:
+  - code-review
+  - defect-triage
+  - maintenance
+protocols:
+  - rest
+install:
+  command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills -y -a claude-code codex --skill agent-testing-checks-skill
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username, for unattended Rook sign-in in CI. Locally, sign in with rook login.
+      required: false
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page, for unattended Rook sign-in in CI.
+      required: false
+      secret: true
+  notes:
+    - "Installs for Claude Code and for agents that read .agents/skills, such as Codex, Cursor and Gemini CLI. Change the names after -a for other agents, or drop -y and -a to be asked."
+docs_url: https://www.testmuai.com/support/docs/agent-skills/
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/agent-skills/issues
+logo: logos/agent-testing-checks-skill.svg
+badge: community

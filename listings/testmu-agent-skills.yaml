@@ -23,7 +23,6 @@ integration:
     - Add SmartUI visual snapshots and accessibility scans to existing tests
     - Review and harden Playwright and Selenium tests against a checklist
     - Find the cause of a flaky test before fixing it
-    - Install one skill at a time with the --skill flag
 type: agent-skill
 stages:
   - development
@@ -34,7 +33,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git
+  command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills -y -a claude-code codex
   auth: api-key
   env:
     - name: LT_USERNAME
@@ -44,6 +43,9 @@ install:
       description: Your access key from the account settings page.
       required: true
       secret: true
+  notes:
+    - "Installs for Claude Code and for agents that read .agents/skills, such as Codex, Cursor and Gemini CLI. Change the names after -a for other agents, or drop -y and -a to be asked."
+    - "Installs the whole catalog. Selenium, Playwright, Cypress, Puppeteer and others also have their own listings."
 docs_url: https://github.com/LambdaTest/agent-skills
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:
