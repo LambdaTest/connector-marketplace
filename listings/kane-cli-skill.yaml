@@ -31,7 +31,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx @testmuai/kane-cli-skill@latest
+  command: npx @testmuai/kane-cli-skill@0.1.7
   auth: api-key
   env:
     - name: LT_USERNAME

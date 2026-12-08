@@ -28,7 +28,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx @testmuai/rook-skill@latest
+  command: npx @testmuai/rook-skill@0.1.28
   auth: api-key
   env:
     - name: LT_USERNAME

@@ -27,7 +27,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@latest add LambdaTest/agent-skills --skill applitools-migration-skill
+  command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills --skill applitools-migration-skill
   auth: api-key
   env:
     - name: LT_USERNAME

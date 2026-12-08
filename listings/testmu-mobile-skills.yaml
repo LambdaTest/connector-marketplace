@@ -28,7 +28,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@latest add LambdaTest/agent-skills --skill appium-skill espresso-skill xcuitest-skill flutter-testing-skill detox-skill
+  command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills --skill appium-skill espresso-skill xcuitest-skill flutter-testing-skill detox-skill
   auth: api-key
   env:
     - name: LT_USERNAME
