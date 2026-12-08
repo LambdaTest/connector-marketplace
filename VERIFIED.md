@@ -42,3 +42,5 @@ Open an issue that links your merged listing and says it is ready for verificati
 | `hyperexecute-skill` | _pending_ | _pending_ | First-party |
 | `smartui-skill` | _pending_ | _pending_ | First-party |
 | `accessibility-skill` | _pending_ | _pending_ | First-party |
+| `testmu-mobile-skills` | _pending_ | _pending_ | First-party |
+| `testing-best-practices-skills` | _pending_ | _pending_ | First-party |

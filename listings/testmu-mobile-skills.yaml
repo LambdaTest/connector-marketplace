@@ -1,0 +1,44 @@
+id: testmu-mobile-skills
+name: TestMu AI Mobile Testing Skills
+summary: Your coding agent writes Appium, Espresso, XCUITest, Flutter and Detox tests that run on real Android and iOS devices.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - real-device-cloud
+integration:
+  platform: Claude Code, Copilot, Cursor and more
+  summary: One skill per mobile framework. The agent sets up the project, writes the tests in that framework's own style and adds the capabilities, app upload and CI steps needed to run them on real devices in the cloud as well as on local emulators.
+  docs_url: https://www.testmuai.com/support/docs/agent-skills/
+  capabilities:
+    - Write Appium tests for Android and iOS in Java, Python or JavaScript
+    - Write native Espresso and XCUITest tests
+    - Write Flutter widget and integration tests and Detox tests
+    - Add the capabilities and app upload for real cloud devices
+    - Install one framework at a time with the --skill flag
+type: agent-skill
+stages:
+  - development
+  - test-design
+  - test-execution
+protocols:
+  - rest
+install:
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill appium-skill
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username.
+      required: true
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page.
+      required: true
+      secret: true
+docs_url: https://github.com/LambdaTest/agent-skills
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/agent-skills/issues
+logo: logos/testmu-mobile-skills.svg
+badge: official

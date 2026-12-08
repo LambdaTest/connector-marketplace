@@ -1,0 +1,38 @@
+id: testing-best-practices-skills
+name: Testing Best Practices Skills
+summary: Your coding agent reviews Playwright and Selenium tests, finds the cause of flaky ones and plans coverage for an AI agent.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - kaneai
+  - agent-assurance
+integration:
+  platform: Claude Code, Copilot, Cursor and more
+  summary: Four skills for tests that already exist. The three web skills review and harden a suite, then verify the behaviour in a real browser with Kane CLI. The agent testing skill plans what to cover for an AI agent and runs it with Rook.
+  docs_url: https://github.com/LambdaTest/agent-skills#testing-best-practices-skills
+  capabilities:
+    - Review Playwright tests for locators, assertions, isolation and mocking
+    - Review Selenium tests for waits, locators and driver lifecycle
+    - Reproduce and classify a flaky test before fixing it
+    - Plan test coverage for an AI agent and run it with Rook
+    - Verify the fixed behaviour in a real browser with Kane CLI
+type: agent-skill
+stages:
+  - code-review
+  - test-design
+  - defect-triage
+  - maintenance
+protocols:
+  - rest
+install:
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill flaky-test-fixes-skill
+  auth: none
+docs_url: https://github.com/LambdaTest/agent-skills
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/agent-skills/issues
+logo: logos/testing-best-practices-skills.svg
+badge: official
