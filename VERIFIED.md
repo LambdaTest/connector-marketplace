@@ -49,3 +49,4 @@ Open an issue that links your merged listing and says it is ready for verificati
 | `kane-cli-kiro-power` | _pending_ | _pending_ | First-party |
 | `testmu-cursor-plugin` | _pending_ | _pending_ | First-party |
 | `testmu-n8n-node` | _pending_ | _pending_ | First-party |
+| `kane-qe-skills` | _pending_ | _pending_ | First-party |
