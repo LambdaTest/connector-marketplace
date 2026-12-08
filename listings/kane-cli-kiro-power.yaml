@@ -1,0 +1,40 @@
+id: kane-cli-kiro-power
+name: Kane CLI Power for Kiro
+summary: A Kiro power that lets Kiro generate end-to-end tests and run them with Kane CLI on web, Android and iOS.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - kaneai
+  - test-manager
+  - real-device-cloud
+integration:
+  platform: Kiro
+  summary: Kiro installs and signs in to Kane CLI, designs tests from a PRD or description, runs them in a real browser or mobile app and shows a result card. Steering files load the right reference for each workflow, and a sample hook verifies a change after you save.
+  docs_url: https://github.com/LambdaTest/kane-cli/blob/main/integrations/kiro-powers/POWER.md
+  capabilities:
+    - Check a change in a real Chrome browser from a plain-English objective
+    - Design tests from a PRD, a spec or a description
+    - Run saved tests and suites, locally or on the cloud grid
+    - Test native Android and iOS apps
+    - Remember diagnosed bugs across runs
+    - Add a hook that verifies after a change
+type: plugin
+stages:
+  - development
+  - requirements
+  - test-design
+  - test-execution
+protocols:
+  - rest
+install:
+  url: https://github.com/LambdaTest/kane-cli/tree/main/integrations/kiro-powers
+docs_url: https://github.com/LambdaTest/kane-cli
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/kane-cli/issues
+logo: logos/kane-cli-kiro-power.svg
+badge: official
+health_url: https://raw.githubusercontent.com/LambdaTest/kane-cli/main/integrations/kiro-powers/POWER.md

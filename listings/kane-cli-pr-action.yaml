@@ -1,0 +1,47 @@
+id: kane-cli-pr-action
+name: Kane CLI on Pull Requests
+summary: Ask @kane-cli a question in a pull request comment and it runs the tests your change affects, then answers with evidence.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - kaneai
+  - test-manager
+integration:
+  platform: GitHub Actions
+  summary: A reviewer comments "@kane-cli does this break checkout?". The action finds the existing tests the diff affects, runs them in a real browser against the pull request's own build and replies with results, an evidence link, a policy verdict and two checks you can require before merge.
+  docs_url: https://github.com/LambdaTest/kane-cli/tree/main/integrations/github-action/kane-cli-pr
+  capabilities:
+    - Answer a question asked in a pull request comment
+    - Find the tests a diff affects from your Test Manager project
+    - Run those tests against the pull request's own build
+    - Judge the evidence pack against a policy file
+    - Complete tests and policy checks you can require before merge
+type: plugin
+stages:
+  - code-review
+  - build
+  - test-execution
+  - defect-triage
+protocols:
+  - rest
+install:
+  url: https://github.com/LambdaTest/kane-cli/tree/main/integrations/github-action/kane-cli-pr
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username, stored as a repository secret.
+      required: true
+    - name: LT_ACCESS_KEY
+      description: Your access key, stored as a repository secret.
+      required: true
+      secret: true
+docs_url: https://github.com/LambdaTest/kane-cli
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/kane-cli/issues
+logo: logos/kane-cli-pr-action.svg
+badge: official
+health_url: https://raw.githubusercontent.com/LambdaTest/kane-cli/main/integrations/github-action/kane-cli-pr/action.yml

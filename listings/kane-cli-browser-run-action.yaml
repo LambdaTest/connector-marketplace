@@ -1,0 +1,46 @@
+id: kane-cli-browser-run-action
+name: Kane CLI Browser Run Action
+summary: A GitHub Action that runs plain-English browser tests on every pull request and posts the verdict with evidence.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - kaneai
+integration:
+  platform: GitHub Actions
+  summary: One step sets up Chrome and Kane CLI on the runner, runs an objective or your committed _test.md files in a real headless browser, uploads the sealed evidence pack and comments the result on the pull request. The check fails when a test fails.
+  docs_url: https://github.com/LambdaTest/kane-cli/tree/main/integrations/github-action/kane-cli-browser-run
+  capabilities:
+    - Run an inline objective with no selectors or test framework
+    - Run committed _test.md files as one suite with parallel workers
+    - Upload the evidence pack and link it to the hosted viewer
+    - Post or update one result comment on the pull request
+    - Fail the check when a test fails, errors or times out
+type: plugin
+stages:
+  - build
+  - code-review
+  - test-execution
+  - test-reporting
+protocols:
+  - rest
+install:
+  url: https://github.com/LambdaTest/kane-cli/tree/main/integrations/github-action/kane-cli-browser-run
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username, stored as a repository secret.
+      required: true
+    - name: LT_ACCESS_KEY
+      description: Your access key, stored as a repository secret.
+      required: true
+      secret: true
+docs_url: https://github.com/LambdaTest/kane-cli
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/kane-cli/issues
+logo: logos/kane-cli-browser-run-action.svg
+badge: official
+health_url: https://raw.githubusercontent.com/LambdaTest/kane-cli/main/integrations/github-action/kane-cli-browser-run/action.yml

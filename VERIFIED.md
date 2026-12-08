@@ -44,3 +44,8 @@ Open an issue that links your merged listing and says it is ready for verificati
 | `accessibility-skill` | _pending_ | _pending_ | First-party |
 | `testmu-mobile-skills` | _pending_ | _pending_ | First-party |
 | `testing-best-practices-skills` | _pending_ | _pending_ | First-party |
+| `kane-cli-browser-run-action` | _pending_ | _pending_ | First-party |
+| `kane-cli-pr-action` | _pending_ | _pending_ | First-party |
+| `kane-cli-kiro-power` | _pending_ | _pending_ | First-party |
+| `testmu-cursor-plugin` | _pending_ | _pending_ | First-party |
+| `testmu-n8n-node` | _pending_ | _pending_ | First-party |
