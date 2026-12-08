@@ -17,6 +17,7 @@ integration:
     - Capture a plain list of URLs with no test code
     - Write the browser and viewport config
     - Wrap your usual test command so runs are compared on SmartUI
+    - Change -a claude-code to your agent, for example cursor or codex
 type: agent-skill
 stages:
   - test-environment
@@ -25,7 +26,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill smartui-skill
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git -y -a claude-code --skill smartui-skill
   auth: api-key
   env:
     - name: LT_USERNAME

@@ -17,7 +17,8 @@ integration:
     - Write native Espresso and XCUITest tests
     - Write Flutter widget and integration tests and Detox tests
     - Add the capabilities and app upload for real cloud devices
-    - Install one framework at a time with the --skill flag
+    - Installs all five skills; drop names from --skill to install fewer
+    - Change -a claude-code to your agent, for example cursor or codex
 type: agent-skill
 stages:
   - development
@@ -26,7 +27,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill appium-skill
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git -y -a claude-code --skill appium-skill espresso-skill xcuitest-skill flutter-testing-skill detox-skill
   auth: api-key
   env:
     - name: LT_USERNAME

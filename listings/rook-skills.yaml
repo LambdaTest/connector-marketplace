@@ -29,6 +29,15 @@ protocols:
   - rest
 install:
   command: npx @testmuai/rook-skill@0.1.28
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username, for unattended sign-in in CI. Locally, sign in with rook login instead.
+      required: false
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page, for unattended sign-in in CI.
+      required: false
+      secret: true
 docs_url: https://www.testmuai.com/support/docs/agent-assurance-overview/
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:

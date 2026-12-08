@@ -19,6 +19,7 @@ integration:
     - Classify a failing or flaky test before changing it
     - Write the Tested section of a pull request with an evidence link
     - Works in Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot CLI
+    - Change -a claude-code to your agent, for example cursor or codex
 type: agent-skill
 stages:
   - requirements
@@ -29,7 +30,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/kane-testing-skills.git
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/kane-testing-skills.git -y -a claude-code
   auth: none
 docs_url: https://github.com/LambdaTest/kane-testing-skills
 privacy_url: https://www.testmuai.com/legal/privacy/

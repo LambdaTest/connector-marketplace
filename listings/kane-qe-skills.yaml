@@ -11,13 +11,14 @@ products:
   - test-manager
 integration:
   platform: Claude Code and Codex
-  summary: Three skills that read your Kane CLI project. Your coding agent tells you what a run is doing, why a test failed and where its evidence is, how much of your requirements is designed and proven, and runs a browser test for a change when you ask. Skills only, with no hooks, MCP server or code.
+  summary: Three skills that read your Kane CLI project. Ask what a run is doing, why a test failed and how much of your requirements is proven, or for a browser test of a change. In Codex, add the marketplace LambdaTest/kane-claude-plugin, then run codex plugin add kane-qe-skills@kane-claude-plugin.
   docs_url: https://github.com/LambdaTest/kane-claude-plugin/tree/main/kane-qe-skills
   capabilities:
     - Ask whether a Kane CLI run is still going, passed or failed
     - Get the reason a test failed and a link to its evidence
     - See how much of a PRD's acceptance criteria is designed and proven
     - Test the last change in a real browser when you ask for it
+    - Skills only, with no hooks, MCP server or code
 type: agent-skill
 stages:
   - development
@@ -28,6 +29,15 @@ protocols:
   - rest
 install:
   command: claude plugin install kane-qe-skills --marketplace LambdaTest/kane-claude-plugin
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username, for unattended sign-in in CI (kane-cli login --username and --access-key). Locally, sign in with kane-cli login --oauth instead.
+      required: false
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page, for unattended sign-in in CI.
+      required: false
+      secret: true
 docs_url: https://github.com/LambdaTest/kane-claude-plugin
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:

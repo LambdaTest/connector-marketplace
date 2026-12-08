@@ -1,6 +1,6 @@
 id: testmu-migration-skills
 name: TestMu AI Migration Skills
-summary: Your coding agent moves an existing test suite from another testing cloud to TestMu AI, keeping the same tests and framework.
+summary: Your coding agent moves a test suite from another testing cloud to TestMu AI. One skill per source, same tests and framework.
 vendor:
   name: TestMu AI
   url: https://www.testmuai.com
@@ -14,16 +14,17 @@ products:
   - kaneai
 integration:
   platform: Claude Code, Copilot, Cursor and more
-  summary: Each skill asks which product you are moving to, then converts endpoints, capabilities, status hooks, uploads, tunnel and CI with the smallest working diff. It verifies the result and writes a TESTMU_MIGRATION.md record of what changed.
+  summary: There is one skill per tool you are leaving, and the command installs the BrowserStack one. Swap the skill name for your source. Each skill converts endpoints, capabilities, status hooks, uploads, tunnel and CI with the smallest working diff, then verifies the result.
   docs_url: https://github.com/LambdaTest/agent-skills#migration-skills-move-test-suites-to-testmu-ai
   capabilities:
-    - Move from BrowserStack, Sauce Labs, Perfecto, Kobiton, HeadSpin or Digital.ai
-    - Move from AWS Device Farm, Firebase Test Lab or Azure Playwright Testing
-    - Move from Cypress Cloud or a self-hosted Selenium or Appium grid
-    - Move Percy or Applitools visual tests to SmartUI
-    - Move low-code and AI testing tools to KaneAI
-    - Keep the same tests, framework and language
-    - Verify the migrated suite and record every change
+    - Installs browserstack-migration-skill; change --skill for another source
+    - Or use saucelabs-, perfecto-, kobiton-, headspin- or digitalai-migration-skill
+    - Or aws-device-farm-, firebase-test-lab- or azure-playwright-migration-skill
+    - Or cypress-cloud-, selfhosted-grid- or lowcode-tools-migration-skill
+    - Use percy- or applitools-migration-skill to move visual tests to SmartUI
+    - Keeps the same tests, framework and language
+    - Writes a TESTMU_MIGRATION.md record of every change
+    - Change -a claude-code to your agent, for example cursor or codex
 type: agent-skill
 stages:
   - maintenance
@@ -33,7 +34,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill browserstack-migration-skill
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git -y -a claude-code --skill browserstack-migration-skill
   auth: api-key
   env:
     - name: LT_USERNAME

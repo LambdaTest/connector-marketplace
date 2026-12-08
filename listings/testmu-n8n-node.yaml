@@ -1,6 +1,6 @@
 id: testmu-n8n-node
 name: TestMu AI Node for n8n
-summary: A verified n8n community node that gives an AI Agent a real cloud browser to navigate, click, type and read pages.
+summary: An n8n community node that gives an AI Agent a real cloud browser to navigate, click, type and read pages.
 vendor:
   name: TestMu AI
   url: https://www.testmuai.com
@@ -27,6 +27,14 @@ protocols:
 install:
   url: https://www.npmjs.com/package/n8n-nodes-testmuai
   auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username. Enter it in the node's TestMu AI credential in n8n, not as an environment variable.
+      required: true
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page. Enter it in the same n8n credential.
+      required: true
+      secret: true
 docs_url: https://github.com/LambdaTest/n8n-nodes-testmuai
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:

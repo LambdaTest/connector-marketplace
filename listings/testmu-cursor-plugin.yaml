@@ -32,9 +32,10 @@ stages:
   - defect-triage
   - test-reporting
 protocols:
-  - rest
+  - streamable-http
 install:
-  url: https://github.com/LambdaTest/mcp-server-guide#cursor
+  url: https://mcp.lambdatest.com/mcp
+  registry_name: io.github.LambdaTest/mcp
   auth: oauth
 docs_url: https://www.testmuai.com/support/docs/testmu-mcp-server/
 privacy_url: https://www.testmuai.com/legal/privacy/
@@ -42,4 +43,4 @@ support:
   url: https://github.com/LambdaTest/mcp-server-guide/issues
 logo: logos/testmu-cursor-plugin.svg
 badge: official
-health_url: https://raw.githubusercontent.com/LambdaTest/mcp-server-guide/main/.cursor-plugin/plugin.json
+health_url: https://mcp.lambdatest.com/mcp
