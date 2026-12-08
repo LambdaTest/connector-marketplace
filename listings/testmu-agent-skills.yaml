@@ -24,6 +24,7 @@ integration:
     - Review and harden Playwright and Selenium tests against a checklist
     - Find the cause of a flaky test before fixing it
     - Add --skill <name> to install one skill; -a sets the agent, for example cursor
+    - Selenium, Playwright, Cypress and Puppeteer also have their own listings
 type: agent-skill
 stages:
   - development

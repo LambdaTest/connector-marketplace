@@ -1,0 +1,43 @@
+id: detox-skill
+name: Detox Skill
+summary: Your coding agent writes Detox end-to-end tests for React Native apps that run locally and on TestMu AI cloud.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - real-device-cloud
+integration:
+  platform: Claude Code, Copilot, Cursor and more
+  summary: "The agent writes Detox end-to-end tests for React Native apps in JavaScript and sets them up for local simulators and emulators and for cloud runs."
+  docs_url: https://github.com/LambdaTest/agent-skills/tree/main/detox-skill
+  capabilities:
+    - "Write Detox end-to-end tests for React Native apps"
+    - "Run on local simulators and emulators"
+    - "Set the suite up for cloud runs"
+    - Change -a claude-code to your agent, for example cursor or codex
+type: agent-skill
+stages:
+  - development
+  - test-design
+  - test-execution
+protocols:
+  - rest
+install:
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git -y -a claude-code --skill detox-skill
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username. Needed for cloud runs only; local runs need no account.
+      required: false
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page, for cloud runs.
+      required: false
+      secret: true
+docs_url: https://www.testmuai.com/support/docs/agent-skills/
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/agent-skills/issues
+logo: logos/testmu-mobile-skills.svg
+badge: community

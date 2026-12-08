@@ -1,0 +1,36 @@
+id: selenium-patterns-skill
+name: Selenium Patterns Skill
+summary: Your coding agent reviews and hardens existing Selenium tests, then checks the behaviour with Kane CLI.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - kaneai
+integration:
+  platform: Claude Code, Copilot, Cursor and more
+  summary: "Review and hardening rules for Selenium WebDriver tests you already have. The agent checks waits, locators, driver lifecycle and page objects, explains the exceptions behind most failures, then verifies the behaviour in a real browser with Kane CLI."
+  docs_url: https://github.com/LambdaTest/agent-skills/tree/main/selenium-patterns-skill
+  capabilities:
+    - "Review explicit waits and locator priority"
+    - "Check driver lifecycle and page objects"
+    - "Explain the WebDriver exceptions behind most failures"
+    - "Verify the behaviour in a real browser with Kane CLI"
+    - Change -a claude-code to your agent, for example cursor or codex
+type: agent-skill
+stages:
+  - code-review
+  - defect-triage
+  - maintenance
+protocols:
+  - rest
+install:
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git -y -a claude-code --skill selenium-patterns-skill
+  auth: none
+docs_url: https://www.testmuai.com/support/docs/agent-skills/
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/agent-skills/issues
+logo: logos/testing-best-practices-skills.svg
+badge: community

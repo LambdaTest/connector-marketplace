@@ -1,0 +1,36 @@
+id: playwright-patterns-skill
+name: Playwright Patterns Skill
+summary: Your coding agent reviews and hardens existing Playwright tests, then checks the behaviour with Kane CLI.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - kaneai
+integration:
+  platform: Claude Code, Copilot, Cursor and more
+  summary: "Review and hardening rules for Playwright tests you already have. The agent checks locators, assertions, isolation, network mocking and config against a pre-merge checklist, then verifies the behaviour in a real browser with Kane CLI."
+  docs_url: https://github.com/LambdaTest/agent-skills/tree/main/playwright-patterns-skill
+  capabilities:
+    - "Review locator priority and web-first assertions"
+    - "Check test isolation, network mocking and config"
+    - "Run a pre-merge checklist on a Playwright suite"
+    - "Verify the behaviour in a real browser with Kane CLI"
+    - Change -a claude-code to your agent, for example cursor or codex
+type: agent-skill
+stages:
+  - code-review
+  - defect-triage
+  - maintenance
+protocols:
+  - rest
+install:
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git -y -a claude-code --skill playwright-patterns-skill
+  auth: none
+docs_url: https://www.testmuai.com/support/docs/agent-skills/
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/agent-skills/issues
+logo: logos/testing-best-practices-skills.svg
+badge: community

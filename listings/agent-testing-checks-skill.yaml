@@ -1,0 +1,36 @@
+id: agent-testing-checks-skill
+name: Agent Testing Checks Skill
+summary: Your coding agent plans what to test in an AI agent and runs the checks with Rook.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - agent-assurance
+integration:
+  platform: Claude Code, Copilot, Cursor and more
+  summary: "A coverage checklist and review rules for testing a chatbot, support assistant, voice agent or tool-calling agent. Covers grounding, tool calls, side effects, multi-turn behaviour, prompt injection and data handling, and runs the checks with Rook."
+  docs_url: https://github.com/LambdaTest/agent-skills/tree/main/agent-testing-checks-skill
+  capabilities:
+    - "Plan coverage for grounding, tool calls, side effects and multi-turn behaviour"
+    - "Cover prompt injection and data handling"
+    - "Assert on output that changes from run to run"
+    - "Run the checks against your agent with Rook"
+    - Change -a claude-code to your agent, for example cursor or codex
+type: agent-skill
+stages:
+  - code-review
+  - defect-triage
+  - maintenance
+protocols:
+  - rest
+install:
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git -y -a claude-code --skill agent-testing-checks-skill
+  auth: none
+docs_url: https://www.testmuai.com/support/docs/agent-skills/
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/agent-skills/issues
+logo: logos/testing-best-practices-skills.svg
+badge: community

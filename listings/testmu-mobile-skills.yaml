@@ -19,6 +19,7 @@ integration:
     - Add the capabilities and app upload for real cloud devices
     - Installs all five skills; drop names from --skill to install fewer
     - Change -a claude-code to your agent, for example cursor or codex
+    - Each framework also has its own listing
 type: agent-skill
 stages:
   - development

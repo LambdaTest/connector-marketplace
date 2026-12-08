@@ -20,6 +20,7 @@ integration:
     - Plan test coverage for an AI agent and run it with Rook
     - Verify the fixed behaviour in a real browser with Kane CLI
     - Change -a claude-code to your agent, for example cursor or codex
+    - Each skill also has its own listing
 type: agent-skill
 stages:
   - code-review
