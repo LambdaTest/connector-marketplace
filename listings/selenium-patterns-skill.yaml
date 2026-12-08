@@ -27,10 +27,18 @@ protocols:
   - rest
 install:
   command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills --skill selenium-patterns-skill
-  auth: none
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username, for the Kane CLI check in CI (kane-cli login --username and --access-key). Locally, sign in with kane-cli login --oauth.
+      required: false
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page, for the Kane CLI check in CI.
+      required: false
+      secret: true
 docs_url: https://www.testmuai.com/support/docs/agent-skills/
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:
   url: https://github.com/LambdaTest/agent-skills/issues
 logo: logos/testing-best-practices-skills.svg
-badge: official
+badge: community

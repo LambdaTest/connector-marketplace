@@ -18,7 +18,8 @@ integration:
     - Run tests with your own runner, or on real browsers with Kane CLI
     - Triage flaky and failing tests and repair the path, not the check
     - Write the Tested section of a pull request from real results
-    - In Codex, add the marketplace, then codex plugin add kane-cli-testmu@kane-cli-plugin
+    - "Codex, step 1: codex plugin marketplace add LambdaTest/kane-cli-plugin"
+    - "Codex, step 2: codex plugin add kane-cli-testmu@kane-cli-plugin"
     - For Cursor, Gemini CLI or Copilot CLI, use the Kane Testing Skills listing
 type: agent-skill
 stages:

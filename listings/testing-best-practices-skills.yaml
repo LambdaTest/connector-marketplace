@@ -31,7 +31,15 @@ protocols:
   - rest
 install:
   command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills --skill playwright-patterns-skill selenium-patterns-skill flaky-test-fixes-skill agent-testing-checks-skill
-  auth: none
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username, for unattended Kane CLI and Rook sign-in in CI. Locally, sign in with kane-cli login --oauth and rook login.
+      required: false
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page, for unattended sign-in in CI.
+      required: false
+      secret: true
 docs_url: https://github.com/LambdaTest/agent-skills
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:

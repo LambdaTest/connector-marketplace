@@ -18,7 +18,8 @@ integration:
     - Group failures into root-cause clusters with remedies
     - Prompt a re-test after Claude edits the agent
     - Guard against running scenarios on a production target
-    - In Codex, add the marketplace, then codex plugin add rook@rook-plugin
+    - "Codex, step 1: codex plugin marketplace add LambdaTest/rook-plugin"
+    - "Codex, step 2: codex plugin add rook@rook-plugin"
     - Needs Claude Code 2.1.288 or newer; for other agents use the Rook Skills listing
 type: plugin
 stages:
