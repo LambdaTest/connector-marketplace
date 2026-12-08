@@ -38,3 +38,4 @@ Open an issue that links your merged listing and says it is ready for verificati
 | `kane-testing-skills` | _pending_ | _pending_ | First-party |
 | `rook-skills` | _pending_ | _pending_ | First-party |
 | `testmu-agent-skills` | _pending_ | _pending_ | First-party |
+| `testmu-migration-skills` | _pending_ | _pending_ | First-party |
