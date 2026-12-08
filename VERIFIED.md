@@ -34,3 +34,7 @@ Open an issue that links your merged listing and says it is ready for verificati
 | `kane-cli-agent-tests` | _pending_ | _pending_ | First-party |
 | `rook-plugin` | _pending_ | _pending_ | First-party |
 | `testmu-browser-cloud` | _pending_ | _pending_ | First-party |
+| `kane-cli-skill` | _pending_ | _pending_ | First-party |
+| `kane-testing-skills` | _pending_ | _pending_ | First-party |
+| `rook-skills` | _pending_ | _pending_ | First-party |
+| `testmu-agent-skills` | _pending_ | _pending_ | First-party |

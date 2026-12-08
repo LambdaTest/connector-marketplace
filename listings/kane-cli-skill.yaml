@@ -1,0 +1,40 @@
+id: kane-cli-skill
+name: Kane CLI Skill
+summary: Teaches your coding agent to generate end-to-end tests from requirements and run them with Kane CLI on web, Android and iOS.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - kaneai
+  - test-manager
+  - real-device-cloud
+integration:
+  platform: Claude Code, Codex and Gemini CLI
+  summary: After a change, your coding agent runs Kane CLI to check the flow in a real browser or mobile app. It designs tests from a PRD or description, runs them, reads the evidence pack and reports the result, with test cases saved to Test Manager.
+  docs_url: https://github.com/LambdaTest/kane-cli/blob/main/docs/user-guide/agents.md
+  capabilities:
+    - Check a change in a real Chrome browser from a plain-English objective
+    - Design use cases, acceptance criteria and tests from a PRD or description
+    - Run on Android and iOS emulators, simulators and real cloud devices
+    - Report coverage against acceptance criteria with a sealed evidence pack
+    - Gate CI by judging an evidence pack against a policy
+    - Work in a shared Test Manager project with your team
+type: agent-skill
+stages:
+  - requirements
+  - test-design
+  - test-execution
+  - test-reporting
+  - build
+protocols:
+  - rest
+install:
+  command: npx @testmuai/kane-cli-skill@0.1.7
+docs_url: https://github.com/LambdaTest/kane-cli
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/kane-cli/issues
+logo: logos/kane-cli-skill.svg
+badge: official

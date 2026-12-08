@@ -1,0 +1,37 @@
+id: rook-skills
+name: Rook Skills
+summary: Teaches Claude Code, Codex and Gemini CLI to test, red-team and regression-check the AI agent you are building with Rook.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - agent-assurance
+integration:
+  platform: Claude Code, Codex and Gemini CLI
+  summary: Your coding agent runs the Rook CLI against an AI agent you own. It finds the agents in your repo, generates scenarios, runs them against the real agent and reads back each verdict with its evidence. It states the credit cost first and asks before steps with real effects.
+  docs_url: https://github.com/LambdaTest/rook#for-ai-coding-agents-reading-this
+  capabilities:
+    - Find the AI agents in your repository and set Rook up
+    - Generate test scenarios from the agent's code
+    - Run scenarios and read Pass, Fail and Unable to Verify verdicts with evidence
+    - Red-team an agent and regression-check it after a change
+    - Explain the failures in a saved Rook run
+    - Skills only, with no hooks, MCP server or code
+type: agent-skill
+stages:
+  - development
+  - test-design
+  - test-execution
+  - defect-triage
+protocols:
+  - rest
+install:
+  command: npx @testmuai/rook-skill@0.1.28
+docs_url: https://www.testmuai.com/support/docs/agent-assurance-overview/
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/rook/issues
+logo: logos/rook-skills.png
+badge: official

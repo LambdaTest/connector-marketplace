@@ -1,0 +1,52 @@
+id: testmu-agent-skills
+name: TestMu AI Agent Skills
+summary: Agent Skills for Selenium, Playwright, Cypress, Appium and more, so your coding agent writes tests that run on TestMu AI cloud.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - automation-cloud
+  - real-device-cloud
+  - hyperexecute
+  - smartui
+  - accessibility
+integration:
+  platform: Claude Code, Copilot, Cursor and more
+  summary: One catalog with a skill per framework. Your coding agent writes Selenium, Playwright, Cypress, Appium and other tests with the right capabilities for the cloud grid and real devices, sets up HyperExecute, SmartUI and accessibility scans, and reviews tests that already exist.
+  docs_url: https://www.testmuai.com/support/docs/agent-skills/
+  capabilities:
+    - Write tests in Selenium, Playwright, Cypress, WebdriverIO and other frameworks
+    - Write Appium, Espresso, XCUITest, Detox and Flutter tests for real devices
+    - Create and run HyperExecute YAML jobs
+    - Add SmartUI visual snapshots and accessibility scans to existing tests
+    - Review and harden Playwright and Selenium tests against a checklist
+    - Find the cause of a flaky test before fixing it
+    - Install one skill at a time with the --skill flag
+type: agent-skill
+stages:
+  - development
+  - test-design
+  - test-environment
+  - test-execution
+  - build
+protocols:
+  - rest
+install:
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username.
+      required: true
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page.
+      required: true
+      secret: true
+docs_url: https://github.com/LambdaTest/agent-skills
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/agent-skills/issues
+logo: logos/testmu-agent-skills.svg
+badge: official
