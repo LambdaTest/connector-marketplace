@@ -19,6 +19,7 @@ integration:
     - See how much of a PRD's acceptance criteria is designed and proven
     - Test the last change in a real browser when you ask for it
     - Skills only, with no hooks, MCP server or code
+    - The install command needs Claude Code 2.1.292 or newer
 type: agent-skill
 stages:
   - development

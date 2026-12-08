@@ -18,6 +18,8 @@ integration:
     - Reuse logins across runs with saved profiles
     - Reach localhost and internal apps through a tunnel
     - Run parallel sessions and clean them up reliably
+    - In Codex, add the marketplace, then codex plugin add testmu-browser-cloud@browser-cloud-skills
+    - The install command needs Claude Code 2.1.292 or newer
 type: agent-skill
 stages:
   - development
