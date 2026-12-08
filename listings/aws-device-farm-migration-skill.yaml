@@ -18,7 +18,7 @@ integration:
     - "Move desktop browser tests from the Device Farm test grid"
     - "Convert device pools and DEVICEFARM environment variables"
     - Keeps the same tests, framework and language
-    - Change -a claude-code to your agent, for example cursor or codex
+    - Asks which coding agents to install for; in CI or from an agent, add -y -a <agent>
 type: agent-skill
 stages:
   - maintenance
@@ -28,7 +28,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git -y -a claude-code --skill aws-device-farm-migration-skill
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill aws-device-farm-migration-skill
   auth: api-key
   env:
     - name: LT_USERNAME

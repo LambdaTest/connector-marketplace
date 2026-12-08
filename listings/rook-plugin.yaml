@@ -19,7 +19,7 @@ integration:
     - Prompt a re-test after Claude edits the agent
     - Guard against running scenarios on a production target
     - In Codex, add the marketplace, then codex plugin add rook@rook-plugin
-    - The install command needs Claude Code 2.1.292 or newer
+    - Needs Claude Code 2.1.288 or newer; for other agents use the Rook Skills listing
 type: plugin
 stages:
   - development
@@ -29,7 +29,7 @@ stages:
 protocols:
   - rest
 install:
-  command: claude plugin install rook --marketplace LambdaTest/rook-plugin
+  command: claude plugin marketplace add LambdaTest/rook-plugin && claude plugin install rook@rook-plugin
   auth: api-key
   env:
     - name: LT_USERNAME

@@ -16,7 +16,7 @@ integration:
     - "Write Puppeteer scripts for headless Chrome automation"
     - "Extract page data and generate PDFs"
     - "Connect the same script to cloud browsers"
-    - Change -a claude-code to your agent, for example cursor or codex
+    - Asks which coding agents to install for; in CI or from an agent, add -y -a <agent>
 type: agent-skill
 stages:
   - development
@@ -25,7 +25,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git -y -a claude-code --skill puppeteer-skill
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill puppeteer-skill
   auth: api-key
   env:
     - name: LT_USERNAME

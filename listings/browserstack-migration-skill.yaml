@@ -21,7 +21,7 @@ integration:
     - "Move Cypress CLI, Playwright and Puppeteer runs"
     - "Replace BrowserStack Local with the TestMu AI tunnel"
     - Keeps the same tests, framework and language
-    - Change -a claude-code to your agent, for example cursor or codex
+    - Asks which coding agents to install for; in CI or from an agent, add -y -a <agent>
 type: agent-skill
 stages:
   - maintenance
@@ -31,7 +31,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git -y -a claude-code --skill browserstack-migration-skill
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill browserstack-migration-skill
   auth: api-key
   env:
     - name: LT_USERNAME

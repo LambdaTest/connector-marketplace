@@ -16,7 +16,7 @@ integration:
     - "Write XCUITest UI tests in Swift for iOS and iPadOS apps"
     - "Run on local simulators"
     - "Run on real iOS devices in the cloud"
-    - Change -a claude-code to your agent, for example cursor or codex
+    - Asks which coding agents to install for; in CI or from an agent, add -y -a <agent>
 type: agent-skill
 stages:
   - development
@@ -25,7 +25,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git -y -a claude-code --skill xcuitest-skill
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill xcuitest-skill
   auth: api-key
   env:
     - name: LT_USERNAME

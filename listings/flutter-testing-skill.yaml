@@ -16,7 +16,7 @@ integration:
     - "Write Flutter widget tests and golden tests in Dart"
     - "Write Flutter integration tests"
     - "Run integration tests on real devices in the cloud"
-    - Change -a claude-code to your agent, for example cursor or codex
+    - Asks which coding agents to install for; in CI or from an agent, add -y -a <agent>
 type: agent-skill
 stages:
   - development
@@ -25,7 +25,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git -y -a claude-code --skill flutter-testing-skill
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill flutter-testing-skill
   auth: api-key
   env:
     - name: LT_USERNAME

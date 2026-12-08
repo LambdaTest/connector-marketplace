@@ -19,7 +19,7 @@ integration:
     - Download logs, reports and artifacts to debug a failed job
     - Add a validate and run stage to your CI pipeline
     - Tune autosplit, concurrency, caching and retries
-    - Change -a claude-code to your agent, for example cursor or codex
+    - Asks which coding agents to install for; in CI or from an agent, add -y -a <agent>
 type: agent-skill
 stages:
   - test-environment
@@ -29,7 +29,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git -y -a claude-code --skill hyperexecute-skill
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill hyperexecute-skill
   auth: api-key
   env:
     - name: LT_USERNAME

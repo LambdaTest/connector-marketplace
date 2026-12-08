@@ -16,7 +16,7 @@ integration:
     - "Write Appium tests for Android and iOS in Java, Python or JavaScript"
     - "Run on local emulators and simulators"
     - "Add the capabilities and app upload for real cloud devices"
-    - Change -a claude-code to your agent, for example cursor or codex
+    - Asks which coding agents to install for; in CI or from an agent, add -y -a <agent>
 type: agent-skill
 stages:
   - development
@@ -25,7 +25,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git -y -a claude-code --skill appium-skill
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill appium-skill
   auth: api-key
   env:
     - name: LT_USERNAME

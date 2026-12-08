@@ -17,7 +17,7 @@ integration:
     - "Check test isolation, network mocking and config"
     - "Run a pre-merge checklist on a Playwright suite"
     - "Verify the behaviour in a real browser with Kane CLI"
-    - Change -a claude-code to your agent, for example cursor or codex
+    - Asks which coding agents to install for; in CI or from an agent, add -y -a <agent>
 type: agent-skill
 stages:
   - code-review
@@ -26,7 +26,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git -y -a claude-code --skill playwright-patterns-skill
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git --skill playwright-patterns-skill
   auth: none
 docs_url: https://www.testmuai.com/support/docs/agent-skills/
 privacy_url: https://www.testmuai.com/legal/privacy/

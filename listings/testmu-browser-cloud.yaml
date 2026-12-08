@@ -9,7 +9,7 @@ vendor:
 products:
   - browser-cloud
 integration:
-  platform: Claude Code and Codex
+  platform: Claude Code, Codex, Cursor and more
   summary: Writes agent browser tasks with the @testmuai/browser-cloud SDK and Puppeteer, Playwright or Selenium, including data extraction, screenshots, PDFs, form fills, saved logins, tunnels to local apps and parallel sessions.
   docs_url: https://github.com/LambdaTest/browser-cloud-skills
   capabilities:
@@ -18,8 +18,7 @@ integration:
     - Reuse logins across runs with saved profiles
     - Reach localhost and internal apps through a tunnel
     - Run parallel sessions and clean them up reliably
-    - In Codex, add the marketplace, then codex plugin add testmu-browser-cloud@browser-cloud-skills
-    - The install command needs Claude Code 2.1.292 or newer
+    - Asks which coding agents to install for; in CI or from an agent, add -y -a <agent>
 type: agent-skill
 stages:
   - development
@@ -27,7 +26,7 @@ stages:
 protocols:
   - rest
 install:
-  command: claude plugin install testmu-browser-cloud --marketplace LambdaTest/browser-cloud-skills
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/browser-cloud-skills.git
   auth: api-key
   env:
     - name: LT_USERNAME

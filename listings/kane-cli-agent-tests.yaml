@@ -19,7 +19,7 @@ integration:
     - Triage flaky and failing tests and repair the path, not the check
     - Write the Tested section of a pull request from real results
     - In Codex, add the marketplace, then codex plugin add kane-cli-testmu@kane-cli-plugin
-    - The install command needs Claude Code 2.1.292 or newer
+    - For Cursor, Gemini CLI or Copilot CLI, use the Kane Testing Skills listing
 type: agent-skill
 stages:
   - requirements
@@ -30,7 +30,7 @@ stages:
 protocols:
   - rest
 install:
-  command: claude plugin install kane-cli-testmu --marketplace LambdaTest/kane-cli-plugin
+  command: claude plugin marketplace add LambdaTest/kane-cli-plugin && claude plugin install kane-cli-testmu@kane-cli-plugin
   auth: api-key
   env:
     - name: LT_USERNAME
