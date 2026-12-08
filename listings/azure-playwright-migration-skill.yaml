@@ -1,0 +1,46 @@
+id: azure-playwright-migration-skill
+name: Migrate from Azure Playwright Testing
+summary: Your coding agent moves an Azure Playwright Workspaces suite to TestMu AI, keeping the same tests, framework and language.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - automation-cloud
+  - hyperexecute
+integration:
+  platform: Claude Code, Copilot, Cursor and more
+  summary: "Covers Azure Playwright Workspaces and Microsoft Playwright Testing: playwright.service.config.ts, the service URL, Entra ID or access-token sign-in and the Azure reporter. The agent converts the suite with the smallest working diff, verifies it and records every change in TESTMU_MIGRATION.md."
+  docs_url: https://github.com/LambdaTest/agent-skills/tree/main/azure-playwright-migration-skill
+  capabilities:
+    - "Move suites from Azure Playwright Workspaces or Microsoft Playwright Testing"
+    - "Replace playwright.service.config.ts and the service URL"
+    - "Replace Entra ID or access-token sign-in and the Azure reporter"
+    - Keeps the same tests, framework and language
+    - Change -a claude-code to your agent, for example cursor or codex
+type: agent-skill
+stages:
+  - maintenance
+  - test-environment
+  - test-execution
+  - build
+protocols:
+  - rest
+install:
+  command: npx agentskillsforall@1.5.3 add https://github.com/LambdaTest/agent-skills.git -y -a claude-code --skill azure-playwright-migration-skill
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username.
+      required: true
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page.
+      required: true
+      secret: true
+docs_url: https://www.testmuai.com/support/docs/agent-skills/
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/agent-skills/issues
+logo: logos/testmu-migration-skills.svg
+badge: community

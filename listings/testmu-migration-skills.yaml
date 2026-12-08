@@ -14,14 +14,14 @@ products:
   - kaneai
 integration:
   platform: Claude Code, Copilot, Cursor and more
-  summary: There is one skill per tool you are leaving, and the command installs the BrowserStack one. Swap the skill name for your source. Each skill converts endpoints, capabilities, status hooks, uploads, tunnel and CI with the smallest working diff, then verifies the result.
+  summary: There is one skill per tool you are leaving, and the command installs the BrowserStack one. Each source also has its own listing with its own command. Each skill converts endpoints, capabilities, status hooks, uploads, tunnel and CI with the smallest working diff, then verifies the result.
   docs_url: https://github.com/LambdaTest/agent-skills#migration-skills-move-test-suites-to-testmu-ai
   capabilities:
-    - Installs browserstack-migration-skill; change --skill for another source
-    - Or use saucelabs-, perfecto-, kobiton-, headspin- or digitalai-migration-skill
-    - Or aws-device-farm-, firebase-test-lab- or azure-playwright-migration-skill
-    - Or cypress-cloud-, selfhosted-grid- or lowcode-tools-migration-skill
-    - Use percy- or applitools-migration-skill to move visual tests to SmartUI
+    - Installs browserstack-migration-skill; each source also has its own listing
+    - "Cloud grids: BrowserStack, Sauce Labs, Perfecto, Kobiton, HeadSpin, Digital.ai"
+    - Also AWS Device Farm, Firebase Test Lab, Azure Playwright Testing, Cypress Cloud
+    - Self-hosted Selenium and Appium grids and low-code testing tools
+    - Percy and Applitools visual tests to SmartUI
     - Keeps the same tests, framework and language
     - Writes a TESTMU_MIGRATION.md record of every change
     - Change -a claude-code to your agent, for example cursor or codex
