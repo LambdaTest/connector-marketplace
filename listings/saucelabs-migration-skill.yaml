@@ -28,7 +28,7 @@ stages:
 protocols:
   - rest
 install:
-  command: npx agentskillsforall@1.5.3 add LambdaTest/agent-skills -y -a claude-code codex --skill saucelabs-migration-skill
+  command: npx agentskillsforall@latest add LambdaTest/agent-skills -y -a claude-code codex --skill saucelabs-migration-skill
   auth: api-key
   env:
     - name: LT_USERNAME
