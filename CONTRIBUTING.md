@@ -130,7 +130,7 @@ Values marked *taxonomy* must be ids from [`taxonomy.yaml`](taxonomy.yaml). If n
 | `stages` | Yes | *taxonomy*: the SDLC/STLC stages where it helps. Only list the ones that are really true. |
 | `protocols` | Yes | *taxonomy*: e.g. `streamable-http`, `stdio`, `rest`, `webhook` |
 | `install.url` | One of url or command | Where users install or connect (remote endpoint or install page) |
-| `install.command` | One of url or command | Command that starts it locally, with a pinned version |
+| `install.command` | One of url or command | Command that starts it locally. Pin a version, or use `@latest` for a package you publish yourself. |
 | `install.auth` | No | `none`, `oauth`, `api-key` or `basic` |
 | `install.env` | No | Variable **names** users must set, with a description. Never values. |
 | `install.notes` | No | 1–4 short notes shown under the install snippet, such as the command for another agent or a version requirement. Keep features in `integration.capabilities`. |
