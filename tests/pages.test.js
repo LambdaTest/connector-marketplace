@@ -129,3 +129,12 @@ test('buildPages refuses reserved ids and unknown Best ids', () => {
     fs.rmSync(out, { recursive: true, force: true });
   }
 });
+
+test('"Also listed in" shows each directory, linked when it has a URL, escaped', () => {
+  const l = { ...byId('kane-cli'), listed_in: [{ name: 'Glama', url: 'https://glama.ai/x' }, { name: 'In-app <b>only</b>' }] };
+  const html = connectorPage(l, catalog, {});
+  assert.match(html, /<h3 id="d-listed" class="h4">Also listed in<\/h3>/);
+  assert.match(html, /<a href="https:\/\/glama\.ai\/x" target="_blank" rel="noopener">Glama<svg/);
+  assert.ok(html.includes('<span>In-app &lt;b&gt;only&lt;/b&gt;</span>'));
+  assert.ok(!connectorPage({ ...byId('kane-cli'), listed_in: undefined }, catalog, {}).includes('Also listed in'));
+});
