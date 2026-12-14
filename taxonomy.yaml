@@ -71,6 +71,8 @@ products:
     label: Agent Assurance
   - id: browser-cloud
     label: Browser Cloud
+  - id: agent-infrastructure
+    label: Agent Infrastructure
 
 # What kind of connector this is.
 types:
