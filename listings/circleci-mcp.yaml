@@ -1,0 +1,39 @@
+id: circleci-mcp
+name: CircleCI MCP Server
+summary: Find, triage and rerun the CircleCI pipelines that run your TestMu tests, from any MCP client.
+vendor:
+  name: CircleCI
+  url: https://circleci.com
+  logo: logos/vendor-circleci.svg
+  github: circleci
+products:
+  - automation-cloud
+  - smartui
+integration:
+  platform: CircleCI
+  summary: Lets an AI assistant find the CircleCI run that executed your TestMu cloud or SmartUI tests, read the failed job's logs and failing tests, and rerun the workflow from the failed job.
+  docs_url: https://www.testmuai.com/support/docs/circleci-integration-with-testmu/
+  capabilities:
+    - List and inspect pipeline runs by project and branch
+    - Read failed job logs
+    - Return failing tests with their messages
+    - Rerun or cancel a workflow
+type: mcp-server
+stages:
+  - build
+  - test-execution
+  - defect-triage
+protocols:
+  - streamable-http
+install:
+  url: https://mcp.circleci.com/v1/mcp
+  auth: oauth
+  notes:
+    - "Claude Code: claude mcp add --transport http circleci-mcp-server https://mcp.circleci.com/v1/mcp"
+    - Also listed in the Claude Connectors Directory and the Cursor MCP Marketplace
+docs_url: https://circleci.com/docs/guides/toolkit/circleci-mcp-overview/
+privacy_url: https://circleci.com/privacy/
+support:
+  url: https://support.circleci.com/
+logo: logos/circleci-mcp.svg
+badge: community
