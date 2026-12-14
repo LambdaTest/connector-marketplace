@@ -7,6 +7,7 @@ vendor:
   logo: logos/vendor-testmu-ai.png
   github: LambdaTest
 products:
+  - agent-infrastructure
   - real-device-cloud
 integration:
   platform: Claude Code, Cursor, Codex, VS Code
