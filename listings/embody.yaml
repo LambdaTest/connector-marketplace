@@ -1,5 +1,5 @@
 id: embody
-name: Embody by TestMu AI
+name: TestMu Embody
 summary: Give your AI agent its own real iPhone, Android phone, emulator, iOS Simulator, macOS or Linux machine to build, test and debug on.
 vendor:
   name: TestMu AI
@@ -34,6 +34,7 @@ install:
   auth: oauth
   notes:
     - "Sign in with your TestMu AI account in the browser when the client asks; leases use TestMu AI credits per minute."
+    - "No account? The agent can start a free trial itself, no sign-up: https://github.com/LambdaTest/embody/blob/main/docs/free-trial.md"
 docs_url: https://github.com/LambdaTest/embody
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:
