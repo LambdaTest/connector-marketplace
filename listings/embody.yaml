@@ -1,0 +1,43 @@
+id: embody
+name: TestMu Embody
+summary: Give your AI agent its own real iPhone, Android phone, emulator, iOS Simulator, macOS or Linux machine to build, test and debug on.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - agent-infrastructure
+  - real-device-cloud
+integration:
+  platform: Claude Code, Cursor, Codex, VS Code
+  summary: Leases a real phone or a cloud machine for the agent from TestMu AI's Real Device Cloud and cloud VMs; the agent sees the screen, taps and types, runs commands, installs builds, reads device logs and records the session, then releases it.
+  docs_url: https://github.com/LambdaTest/embody#readme
+  capabilities:
+    - Lease a real iPhone or Android phone, an emulator, the iOS Simulator, macOS or Linux
+    - See the screen with a numbered UI tree and tap, type, swipe and press keys
+    - Install builds from https or lt:// on phones, the emulator and the Simulator
+    - Run shell commands and move files on macOS, Linux and the emulator
+    - Read logcat or the iOS syslog, and record the screen as MP4
+    - Release the machine when done; it is wiped for the next user
+type: mcp-server
+stages:
+  - development
+  - test-environment
+  - test-execution
+  - defect-triage
+protocols:
+  - streamable-http
+install:
+  url: https://embody-mcp.lambdatest.com/mcp
+  registry_name: com.testmuai/embody
+  auth: oauth
+  notes:
+    - "Sign in with your TestMu AI account in the browser when the client asks; leases use TestMu AI credits per minute."
+    - "No account? The agent can start a free trial itself, no sign-up: https://github.com/LambdaTest/embody/blob/main/docs/free-trial.md"
+docs_url: https://github.com/LambdaTest/embody
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/embody/issues
+logo: logos/embody.png
+badge: community
