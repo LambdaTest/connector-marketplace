@@ -198,3 +198,12 @@ test('vendor.logo must be a logos/ path to a file that exists', () => {
   assert.ok(m.errors.some((e) => e.message.startsWith('vendor.logo: file "logos/vendor-nope.svg" does not exist')), JSON.stringify(m.errors));
   assert.ok(b.errors.some((e) => e.message.startsWith('vendor.logo: "https://acme.example/logo.png" must look like logos/')), JSON.stringify(b.errors));
 });
+
+test('listed_in takes names with optional https URLs, nothing else', () => {
+  const ok = writeListing('listed-ok', { ...sample(), id: 'listed-ok', listed_in: [{ name: 'Glama', url: 'https://glama.ai/x' }, { name: 'Google Antigravity' }] });
+  const http = writeListing('listed-http', { ...sample(), id: 'listed-http', listed_in: [{ name: 'Glama', url: 'http://glama.ai/x' }] });
+  const extra = writeListing('listed-extra', { ...sample(), id: 'listed-extra', listed_in: [{ name: 'Glama', status: 'live' }] });
+  const [o, h, e] = validateFiles([ok, http, extra]).results;
+  assert.ok(o.ok, JSON.stringify(o.errors));
+  assert.ok(!h.ok && !e.ok);
+});

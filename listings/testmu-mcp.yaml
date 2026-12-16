@@ -42,3 +42,31 @@ support:
 logo: logos/testmu-mcp.svg
 badge: official
 health_url: https://mcp.lambdatest.com/mcp
+listed_in:
+  - name: ChatGPT and Codex
+    url: https://chatgpt.com/plugins/plugin_asdk_app_6ae0a50b21f081919538432272c17aec
+  - name: GitHub MCP Registry
+    url: https://github.com/mcp/LambdaTest/mcp
+  - name: Official MCP Registry
+    url: https://registry.modelcontextprotocol.io/v0/servers?search=io.github.LambdaTest/mcp
+  - name: Google Antigravity
+  - name: Gemini CLI extensions
+    url: https://geminicli.com/extensions/
+  - name: Hermes Agent
+    url: https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/testmu-ai.yaml
+  - name: Glama
+    url: https://glama.ai/mcp/connectors/com.lambdatest.mcp/mcp-server-by-test-mu-ai
+  - name: mcp.so
+    url: https://mcp.so/servers/mcp-server-by-testmu-ai
+  - name: MCP Market
+    url: https://mcpmarket.com/server/mcp-server-by-testmu-ai
+  - name: MCPRush
+    url: https://mcprush.com/testmuai
+  - name: ToolSDK MCP Registry
+    url: https://toolsdk-ai.github.io/toolsdk-mcp-registry/
+  - name: Awesome MCP Servers (TensorBlock)
+    url: https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/browser-automation--web-scraping.md
+  - name: Grok Build Directory
+    url: https://grok-build.directory/plugins/testmu-ai
+  - name: Manufact leaderboard
+    url: https://manufact.com/leaderboard/mcp-lambdatest

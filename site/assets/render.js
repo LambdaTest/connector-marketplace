@@ -11,6 +11,7 @@
   const label = (list, id) => (list.find((x) => x.id === id) || { label: id }).label;
 
   const COPY_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.26" y="2" width="7.74" height="7.74" rx="0.77"/><path d="M4.32 6.26H2.77A0.77 0.77 0 0 0 2 7.03v6.2c0 .42.35.77.77.77h6.2c.42 0 .77-.35.77-.77v-1.55"/></svg>';
+  const EXT_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5H3.5v9h9v-3M9 3h4v4M13 3L7.5 8.5"/></svg>';
   const CLOSE_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
 
   /**
@@ -104,6 +105,7 @@
     const env = l.install.env || [];
     const notes = l.install.notes || [];
     const caps = l.integration.capabilities || [];
+    const listedIn = l.listed_in || [];
     const auth = { oauth: 'OAuth with your TestMu AI account', 'api-key': 'Your TestMu AI username and access key', basic: 'Your TestMu AI username and access key', none: 'None needed' }[l.install.auth];
     const ext = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
     const links = [
@@ -134,6 +136,8 @@
     ${notes.length ? `<ul class="notes install-notes">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
     ${auth ? `<p class="auth"><strong>Sign-in:</strong> ${esc(auth)}</p>` : ''}
   </section>
+
+  ${listedIn.length ? `<section aria-labelledby="d-listed"><h3 id="d-listed" class="h4">Also listed in</h3><ul class="listed">${listedIn.map((d) => `<li>${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.name)}${EXT_ICON}</a>` : `<span>${esc(d.name)}</span>`}</li>`).join('')}</ul></section>` : ''}
 
   ${env.length ? `<section aria-labelledby="d-env"><h3 id="d-env" class="h4">You'll need</h3><div class="env">${env.map((e) => `<div><code>${esc(e.name)}</code>${e.required ? '' : ' <span class="muted">(optional)</span>'} · ${esc(e.description)}</div>`).join('')}</div></section>` : ''}
 

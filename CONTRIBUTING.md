@@ -141,6 +141,7 @@ Values marked *taxonomy* must be ids from [`taxonomy.yaml`](taxonomy.yaml). If n
 | `logo` | Yes | `logos/<your-id>.svg` or `.png` |
 | `badge` | Yes | Always `community`. Maintainers grant `verified` and `official`. |
 | `health_url` | Only for verified remote connectors | Endpoint that answers when the connector is up |
+| `listed_in` | No | 1–20 other directories or registries where it's live now, each a `name` and the connector's page `url` there (leave the `url` out when the listing only shows inside an app). Shown as "Also listed in". |
 
 Some protocols need a matching install field: `streamable-http` and `sse` need `install.url`, and `stdio` needs `install.command`. All URLs must use `https://`.
 
