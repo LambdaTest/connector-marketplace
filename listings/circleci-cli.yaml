@@ -1,0 +1,46 @@
+id: circleci-cli
+name: CircleCI CLI
+summary: Trigger, watch and debug the CircleCI pipelines that run your TestMu tests, from the terminal or an AI agent.
+vendor:
+  name: CircleCI
+  url: https://circleci.com
+  logo: logos/vendor-circleci.svg
+  github: circleci
+products:
+  - automation-cloud
+  - smartui
+integration:
+  platform: CircleCI
+  summary: Lists and watches the CircleCI runs that execute your TestMu cloud or SmartUI tests, prints failed job output and test results, reruns workflows, and exposes the same commands to AI assistants through its built-in MCP server.
+  docs_url: https://www.testmuai.com/support/docs/circleci-integration-with-testmu/
+  capabilities:
+    - Trigger, list and watch runs for a project
+    - Print a failed job's step output and artifacts
+    - Inspect test results and flaky tests
+    - Rerun or cancel a workflow
+    - Serve the CLI to AI assistants with circleci mcp
+type: cli
+stages:
+  - build
+  - test-execution
+  - defect-triage
+protocols:
+  - rest
+install:
+  command: brew install circleci
+  auth: oauth
+  env:
+    - name: CIRCLE_TOKEN
+      description: Personal API token, only needed for headless use instead of circleci auth login.
+      required: false
+      secret: true
+  notes:
+    - "Then run circleci auth login, or set CIRCLE_TOKEN for CI and headless use"
+    - "Windows: winget install --id CircleCI.CLI; Linux packages at https://cli.circleci.com/"
+    - "AI assistants: circleci mcp claude enable (also cursor, vscode)"
+docs_url: https://cli.circleci.com/
+privacy_url: https://circleci.com/privacy/
+support:
+  url: https://support.circleci.com/
+logo: logos/circleci-cli.svg
+badge: community
