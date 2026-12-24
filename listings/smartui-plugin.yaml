@@ -1,0 +1,50 @@
+id: smartui-plugin
+name: SmartUI Agent Plugin
+summary: Your coding agent changes the UI. SmartUI shows what changed, and why, without leaving Claude Code or Codex.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - smartui
+integration:
+  platform: Claude Code and Codex
+  summary: Adds the SmartUI MCP server and four skills to your coding agent. It sets SmartUI up in your tests, snapshots any page (localhost included) with no test code, compares against a baseline after a change and reviews the visual diff with the page changes that explain it.
+  docs_url: https://github.com/LambdaTest/smartui-plugin
+  capabilities:
+    - Set up SmartUI in Playwright, Selenium, Cypress, Puppeteer or WebdriverIO tests
+    - Snapshot a list of URLs, localhost included, with no test code
+    - Baseline pages, then compare after the agent's change
+    - Review a build with unexpected changes first and the evidence for each
+    - Propose ignore regions and apply only the ones you approve
+type: plugin
+stages:
+  - development
+  - test-environment
+  - test-execution
+  - test-reporting
+protocols:
+  - rest
+install:
+  command: claude plugin marketplace add LambdaTest/smartui-plugin && claude plugin install smartui@testmu-smartui
+  auth: api-key
+  env:
+    - name: LT_USERNAME
+      description: Your account username, for CI. Locally, run npx @lambdatest/smartui-cli login once instead.
+      required: false
+    - name: LT_ACCESS_KEY
+      description: Your access key from the account settings page, for CI.
+      required: false
+      secret: true
+  notes:
+    - "Needs Node.js 22 or newer, with npm. Restart Claude Code once after installing."
+    - "Log in once in your own terminal with npx @lambdatest/smartui-cli login."
+    - "In Codex, run codex plugin marketplace add LambdaTest/smartui-plugin, then codex plugin add smartui@testmu-smartui."
+    - "For other agents, use the SmartUI Skill listing."
+docs_url: https://github.com/LambdaTest/smartui-plugin
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/smartui-plugin/issues
+logo: logos/smartui-plugin.png
+badge: community
