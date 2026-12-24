@@ -51,7 +51,7 @@
   const isMcp = (l, protocols) => (l.protocols || []).some((id) => (protocols.find((p) => p.id === id) || {}).mcp);
   const FRAMEWORKS = /\b(Appium|Espresso|XCUITest|Flutter|Detox|Cypress|Playwright|Puppeteer|Selenium)\b/;
   const AGENTS = /Claude Code|Codex|Cursor|Copilot|Gemini|Kiro/i;
-  const CI = /GitHub Actions|Jenkins|CircleCI|GitLab|Azure Pipelines/i;
+  const CI = /GitHub Actions|Jenkins|CircleCI|GitLab|Azure Pipelines|Bitrise/i;
 
   // "Where you use it" filters, worked out from each listing's type, protocols and platform.
   const PLACES = [
