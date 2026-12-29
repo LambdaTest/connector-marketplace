@@ -1,6 +1,6 @@
 id: embody
 name: TestMu Embody
-summary: Give your AI agent its own real iPhone, Android phone, emulator, iOS Simulator, macOS or Linux machine to build, test and debug on.
+summary: Give your AI agent its own real phone, emulator, simulator, Mac or Linux machine, and run GitHub Actions jobs on TestMu Embody runners.
 vendor:
   name: TestMu AI
   url: https://www.testmuai.com
@@ -10,8 +10,8 @@ products:
   - agent-infrastructure
   - real-device-cloud
 integration:
-  platform: Claude Code, Cursor, Codex, VS Code
-  summary: Leases a real phone or a cloud machine for the agent from TestMu AI's Real Device Cloud and cloud VMs; the agent sees the screen, taps and types, runs commands, installs builds, reads device logs and records the session, then releases it.
+  platform: Claude Code, Cursor, GitHub Actions
+  summary: Leases a real phone or cloud machine; the agent sees the screen, taps, types, runs commands, installs builds and records the session. GitHub Actions jobs run on Linux and macOS runners through the TestMu AI Cloud GitHub App, and the agent can read their status and logs.
   docs_url: https://github.com/LambdaTest/embody#readme
   capabilities:
     - Lease a real iPhone or Android phone, an emulator, the iOS Simulator, macOS or Linux
@@ -19,10 +19,13 @@ integration:
     - Install builds from https or lt:// on phones, the emulator and the Simulator
     - Run shell commands and move files on macOS, Linux and the emulator
     - Read logcat or the iOS syslog, and record the screen as MP4
+    - Run GitHub Actions jobs on Linux and macOS runners by changing runs-on
+    - Find a GitHub Actions job and read its failed step, logs, CPU and memory (read-only)
     - Release the machine when done; it is wiped for the next user
 type: mcp-server
 stages:
   - development
+  - build
   - test-environment
   - test-execution
   - defect-triage
@@ -35,6 +38,8 @@ install:
   notes:
     - "Sign in with your TestMu AI account in the browser when the client asks; leases use TestMu AI credits per minute."
     - "No account? The agent can start a free trial itself, no sign-up: https://github.com/LambdaTest/embody/blob/main/docs/free-trial.md"
+    - "GitHub Actions runners: connect a GitHub organization at https://integrations.lambdatest.com/testmu-ai-cloud, then set runs-on to a label such as embody-2vcpu-ubuntu-2404."
+    - "Migration example, with the one-line change and how to undo it: https://www.testmuai.com/support/docs/embody-runners-migration/"
 docs_url: https://github.com/LambdaTest/embody
 privacy_url: https://www.testmuai.com/legal/privacy/
 support:
