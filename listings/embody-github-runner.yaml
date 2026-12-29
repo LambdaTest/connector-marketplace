@@ -1,0 +1,39 @@
+id: embody-github-runner
+name: TestMu Embody GitHub Runner
+summary: Run GitHub Actions jobs on fresh Linux and macOS machines by changing one runs-on line.
+vendor:
+  name: TestMu AI
+  url: https://www.testmuai.com
+  logo: logos/vendor-testmu-ai.png
+  github: LambdaTest
+products:
+  - agent-infrastructure
+integration:
+  platform: GitHub Actions
+  summary: Connect a GitHub organization through the TestMu AI Cloud GitHub App, then point a job's runs-on at a TestMu Embody label. The job runs on a fresh Linux or macOS machine that is wiped when it ends.
+  docs_url: https://www.testmuai.com/support/docs/embody-runners/
+  capabilities:
+    - Run GitHub Actions jobs on Linux and macOS machines
+    - Move a job by changing only its runs-on line, and restore the line to undo it
+    - Let the app open the pull request that changes the runs-on lines
+    - Choose which repositories the app can use
+type: plugin
+stages:
+  - build
+  - test-environment
+  - test-execution
+protocols:
+  - webhook
+install:
+  url: https://integrations.lambdatest.com/testmu-ai-cloud
+  auth: oauth
+  notes:
+    - "You need a GitHub organization; personal accounts are not supported. An organization owner approves the install."
+    - "Start with one job: set runs-on to embody-2vcpu-ubuntu-2404. The Free plan includes this machine, up to 30 minutes a job and 10 hours in total."
+    - "Installing the app is free. Jobs use TestMu AI credits for each minute they run: https://www.testmuai.com/support/docs/embody-credits-plans/"
+docs_url: https://www.testmuai.com/support/docs/embody-runners/
+privacy_url: https://www.testmuai.com/legal/privacy/
+support:
+  url: https://github.com/LambdaTest/embody/issues
+logo: logos/embody-github-runner.svg
+badge: community
